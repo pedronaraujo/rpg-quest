@@ -46,10 +46,10 @@ export const THEMES = {
 // "closed: true" quando existe a arte da versão fechada (assets/supports/<chave>-fechado.webp).
 export const SUPPORTS = {
   "generico-livro": { label: "Livro simples", spread: true },
-  "daggerheart-livro": { label: "Livro aberto", spread: true, img: true, closed: false },
-  "daggerheart-pergaminho": { label: "Pergaminho enrolado", spread: false, img: true, closed: false },
+  "daggerheart-livro": { label: "Livro aberto", spread: true, img: true, closed: true },
+  "daggerheart-pergaminho": { label: "Pergaminho enrolado", spread: false, img: true, closed: true },
   "daggerheart-cartaz": { label: "Cartaz de missões", spread: false, img: true },
-  "daggerheart-carta": { label: "Carta", spread: false, img: true, closed: false },
+  "daggerheart-carta": { label: "Carta", spread: false, img: true, closed: true },
   "cityofmist-pasta": { label: "Pasta de arquivo", spread: false },
   "cityofmist-caderno": { label: "Caderno de detetive", spread: true },
   "cityofmist-quadro": { label: "Quadro de pistas", spread: false },

@@ -60,6 +60,7 @@ export class QuestBook extends ApplicationV2 {
     const fontVars = `--rq-font-title:'${f.title}',serif;--rq-font-body:'${f.body}',serif;--rq-font-notes:'${f.notes}',cursive;`;
     if (sup.closed && !this.opened) return `
     <div class="rq-book rq-closed rq-theme-${q.theme} rq-support-${q.support}" style="${fontVars}">
+      ${this.floatControls(false)}
       <button type="button" class="rq-cover-closed" data-rq="open-book" title="Abrir">
         <img class="rq-closed-emblem" src="modules/${MOD}/assets/emblems/${q.emblem}.svg" alt="">
         <span class="rq-closed-title">${e(q.title)}</span>
@@ -67,17 +68,22 @@ export class QuestBook extends ApplicationV2 {
     </div>`;
     return `
     <div class="rq-book rq-theme-${q.theme} rq-support-${q.support} ${sup.spread ? "rq-spread" : "rq-single"} ${editable ? "rq-editing" : "rq-viewing"} ${sup.closed ? "rq-opening" : ""}" style="${fontVars}">
-      <div class="rq-toolbar">
-        <button type="button" class="rq-icon-btn" data-rq="toggle-edit" title="${editable ? "Modo de visualização" : "Modo de edição"}">
-          <span class="rq-ico rq-ico-${editable ? "ver" : "editar"}"></span></button>
-        ${this.gm && editable ? `<button type="button" class="rq-icon-btn" data-rq="settings" title="Configurar quest"><span class="rq-ico rq-ico-config"></span></button>` : ""}
-      </div>
+      ${this.floatControls(true)}
       <div class="rq-pages ${sup.img ? "rq-art" : ""}">${shown.map(p => `<section class="rq-page" data-page="${p}">${this.renderPage(p, q)}</section>`).join("")}</div>
-      <nav class="rq-nav">
-        <button type="button" data-rq="prev" ${this.page === 0 ? "disabled" : ""}>‹</button>
-        <span>${pages.map((p, i) => `<button type="button" class="rq-dot ${i >= this.page && i < this.page + per ? "on" : ""}" data-rq="goto" data-i="${i}" title="${e(this.pageLabel(p, q))}"></button>`).join("")}</span>
-        <button type="button" data-rq="next" ${this.page + per >= pages.length ? "disabled" : ""}>›</button>
-      </nav>
+      ${this.page > 0 ? `<button type="button" class="rq-arrow rq-arrow-prev" data-rq="prev" title="Página anterior">‹</button>` : ""}
+      ${this.page + per < pages.length ? `<button type="button" class="rq-arrow rq-arrow-next" data-rq="next" title="Próxima página">›</button>` : ""}
+      <div class="rq-edge rq-edge-prev" data-rq="${this.page > 0 ? "prev" : "noop"}"></div>
+      <div class="rq-edge rq-edge-next" data-rq="${this.page + per < pages.length ? "next" : "noop"}"></div>
+    </div>`;
+  }
+
+  floatControls(open) {
+    const edit = this.edit;
+    return `<div class="rq-float">
+      <button type="button" class="rq-bubble rq-drag" data-drag title="Arrastar"><span class="rq-ico rq-ico-menu"></span></button>
+      ${open ? `<button type="button" class="rq-bubble" data-rq="toggle-edit" title="${edit ? "Modo de visualização" : "Modo de edição"}"><span class="rq-ico rq-ico-${edit ? "ver" : "editar"}"></span></button>` : ""}
+      ${open && this.gm && edit ? `<button type="button" class="rq-bubble" data-rq="settings" title="Configurar quest"><span class="rq-ico rq-ico-config"></span></button>` : ""}
+      <button type="button" class="rq-bubble" data-rq="close" title="Fechar"><span class="rq-ico rq-ico-fechar"></span></button>
     </div>`;
   }
 
@@ -226,6 +232,13 @@ export class QuestBook extends ApplicationV2 {
 
   // ---------- Interações ----------
   bind(html) {
+    html.querySelector("[data-drag]")?.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      const sx = ev.clientX, sy = ev.clientY, { left, top } = this.position;
+      const move = (m) => this.setPosition({ left: left + m.clientX - sx, top: top + m.clientY - sy });
+      const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+    });
     html.querySelectorAll("[data-rq]").forEach(el => el.addEventListener(el.type === "checkbox" ? "change" : "click", ev => this.onAction(ev, el)));
     html.querySelectorAll("[data-field]").forEach(el => el.addEventListener("change", ev => this.onField(el)));
     html.querySelectorAll("[data-drop]").forEach(el => {
@@ -274,6 +287,8 @@ export class QuestBook extends ApplicationV2 {
         this.element?.querySelector(".rq-book")?.classList.add("rq-unfolding");
         setTimeout(() => { this.opened = true; this.render(); }, 450);
         return;
+      case "noop": return;
+      case "close": this.opened = false; return this.close();
       case "toggle-edit": this.edit = !this.edit; return this.render();
       case "prev": this.page -= SUPPORTS[this.q.support]?.spread ? 2 : 1; return this.render();
       case "next": this.page += SUPPORTS[this.q.support]?.spread ? 2 : 1; return this.flip();

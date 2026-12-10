@@ -20,7 +20,9 @@
 
 /* Janela do livro: sem moldura padrão */
 .rq-book-app.application { background: transparent; box-shadow: none; border: none; }
-.rq-book-app .window-header { background: rgba(20,12,4,.85); border-radius: 8px 8px 0 0; }
+/* Sem moldura: o documento flutua sobre a cena */
+.rq-book-app .window-header { display: none; }
+.rq-book-app .window-resize-handle { opacity: .4; }
 .rq-book-app .window-content { padding: 0; background: transparent; overflow: hidden; }
 
 .rq-book { position: relative; height: 100%; display: flex; flex-direction: column; color: var(--rq-ink);
@@ -224,3 +226,33 @@
 .rq-support-daggerheart-pergaminho .rq-closed-title { color: var(--rq-ink); text-shadow: none; font-size: 1.5em; }
 .rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-carta-fechado.webp"); --rq-closed-ratio: 3 / 2; }
 .rq-support-daggerheart-carta .rq-closed-title { color: var(--rq-ink); text-shadow: none; font-size: 1.6em; }
+
+/* ---------- Controles flutuantes ---------- */
+.rq-book { position: relative; }
+.rq-float { position: absolute; top: 4px; right: 4px; z-index: 5; display: flex; gap: 6px; opacity: .35; transition: opacity .2s; }
+.rq-book:hover .rq-float { opacity: 1; }
+.rq-bubble, .rq-arrow { width: 34px; height: 34px; padding: 0; border-radius: 50%; display: grid; place-items: center; line-height: 1;
+  background: rgba(20,12,4,.78); color: #f4e4bc; border: 1px solid rgba(244,228,188,.45); box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: pointer; }
+.rq-bubble:hover, .rq-arrow:hover { background: rgba(60,38,10,.95); box-shadow: 0 0 10px rgba(244,210,122,.6); }
+.rq-drag { cursor: grab; }
+.rq-arrow { position: absolute; top: 50%; z-index: 5; width: 42px; height: 42px; font-size: 28px; transform: translateY(-50%); }
+.rq-arrow-prev { left: 2px; } .rq-arrow-next { right: 2px; }
+.rq-edge { position: absolute; top: 10%; bottom: 10%; width: 7%; z-index: 4; cursor: pointer; }
+.rq-edge[data-rq="noop"] { cursor: default; }
+.rq-edge-prev { left: 0; } .rq-edge-next { right: 0; }
+.rq-edge:not([data-rq="noop"]):hover { background: linear-gradient(90deg, rgba(244,210,122,.18), transparent); }
+.rq-edge-next:not([data-rq="noop"]):hover { background: linear-gradient(270deg, rgba(244,210,122,.18), transparent); }
+.rq-book-app .window-content { overflow: visible; }
+
+/* ---------- Capas fechadas: posições do título e do emblema ---------- */
+.rq-cover-closed { position: relative; display: block; }
+.rq-cover-closed .rq-closed-title, .rq-cover-closed .rq-closed-emblem { position: absolute; transform: translate(-50%, -50%); }
+.rq-support-daggerheart-livro .rq-cover-closed { --rq-closed-ratio: 1000 / 1421; }
+.rq-support-daggerheart-livro .rq-closed-title { left: 51%; top: 28.3%; width: 44%; font-size: 1.9em; color: #e9c46a; text-shadow: 0 1px 0 #3b1d0b, 0 2px 4px #000; }
+.rq-support-daggerheart-livro .rq-closed-emblem { left: 51%; top: 58%; width: 22%; filter: sepia(1) saturate(1.8) hue-rotate(-12deg) brightness(.82) drop-shadow(0 1px 0 #3b1d0b) drop-shadow(0 2px 3px #000); }
+.rq-support-daggerheart-pergaminho .rq-cover-closed { --rq-closed-ratio: 1400 / 450; }
+.rq-support-daggerheart-pergaminho .rq-closed-title { left: 67%; top: 74%; width: 22%; font-size: 1.15em; transform: translate(-50%, -50%) rotate(8deg); }
+.rq-support-daggerheart-pergaminho .rq-closed-emblem { left: 50.7%; top: 30%; width: 4.6%; filter: brightness(.25) sepia(1) saturate(3) hue-rotate(-30deg); opacity: .8; }
+.rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-ratio: 1400 / 995; }
+.rq-support-daggerheart-carta .rq-closed-title { left: 50%; top: 24%; width: 60%; font-size: 1.9em; }
+.rq-support-daggerheart-carta .rq-closed-emblem { left: 50%; top: 52.9%; width: 9%; filter: brightness(.3) sepia(1) saturate(3) hue-rotate(-30deg); opacity: .75; }

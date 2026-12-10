@@ -100,7 +100,8 @@ O mestre **não escolhe o formato**. Ele cria a quest e vai montando a estrutura
 ### Fontes, anotações e capa fechada
 - **Fontes por quest, 3 escolhas:** título, texto do mestre e anotações. Opções embutidas (licença OFL): Caveat, Kalam, Homemade Apple (manuscritas); IM Fell English, Cinzel (livro antigo); MedievalSharp, Uncial Antiqua (medieval); Special Elite, Courier Prime (máquina de escrever). Cada tema tem um padrão.
 - **Anotações escritas no papel:** sem caixa; tinta manuscrita, assinatura no fim ("— Nome, data") e um traço de tinta entre anotações.
-- **Capa fechada:** livro, pergaminho e carta (envelope lacrado) aparecem fechados só com título e emblema; ao clicar, abrem com animação. O antigo conteúdo da capa vira a página "Resumo". *(Aguardando arte das versões fechadas.)*
+- **Capa fechada:** livro, pergaminho e carta (envelope lacrado) aparecem fechados só com título e emblema; ao clicar, abrem com animação. O antigo conteúdo da capa vira a página "Resumo". ✅ Arte aprovada (Daggerheart).
+- **Sem moldura de janela:** o documento flutua sobre a cena, sem fundo nem barra. Controles em bolinhas flutuantes (arrastar, editar, configurar, fechar); páginas viram clicando nas bordas do documento ou nas setas flutuantes das laterais.
 
 ## 9. Animações de sucesso, falha e etapa
 
