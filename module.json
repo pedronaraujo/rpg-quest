@@ -6,7 +6,7 @@
   "authors": [{ "name": "Pedro Tostes" }],
   "compatibility": { "minimum": "13", "verified": "14" },
   "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/rpg-quest.css"],
+  "styles": ["styles/fonts.css", "styles/rpg-quest.css"],
   "languages": [
     { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" },
     { "lang": "en", "name": "English", "path": "lang/pt-BR.json" }

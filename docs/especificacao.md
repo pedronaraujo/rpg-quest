@@ -97,6 +97,11 @@ O mestre **não escolhe o formato**. Ele cria a quest e vai montando a estrutura
 - ⚠️ **Ícones do topo das janelas** (fechar, menu, configurações etc.): em módulos anteriores apareceram como quadradinhos vazios. Neste módulo, **todas as janelas usam ícones próprios em SVG, embutidos no módulo e no estilo do tema**, sem depender da fonte de ícones do Foundry. Isso deve ser conferido ao vivo no Foundry v14 antes de cada entrega.
 - ⚠️ Na hora de criar o layout, usar a **Taste Skill** (instalada pelo Claude Code; deve aparecer numa conversa nova, ou o zip pode ser enviado).
 
+### Fontes, anotações e capa fechada
+- **Fontes por quest, 3 escolhas:** título, texto do mestre e anotações. Opções embutidas (licença OFL): Caveat, Kalam, Homemade Apple (manuscritas); IM Fell English, Cinzel (livro antigo); MedievalSharp, Uncial Antiqua (medieval); Special Elite, Courier Prime (máquina de escrever). Cada tema tem um padrão.
+- **Anotações escritas no papel:** sem caixa; tinta manuscrita, assinatura no fim ("— Nome, data") e um traço de tinta entre anotações.
+- **Capa fechada:** livro, pergaminho e carta (envelope lacrado) aparecem fechados só com título e emblema; ao clicar, abrem com animação. O antigo conteúdo da capa vira a página "Resumo". *(Aguardando arte das versões fechadas.)*
+
 ## 9. Animações de sucesso, falha e etapa
 
 - Aparecem na tela de **todos os jogadores**, com som e com uma **frase escolhida pelo mestre**.

@@ -43,12 +43,13 @@ export const THEMES = {
   eem: { label: "Land of Eem", supports: ["eem-livro", "eem-diario", "eem-carta"] }
 };
 // Suportes com arte aprovada têm "img"; os demais usam o visual provisório em CSS.
+// "closed: true" quando existe a arte da versão fechada (assets/supports/<chave>-fechado.webp).
 export const SUPPORTS = {
   "generico-livro": { label: "Livro simples", spread: true },
-  "daggerheart-livro": { label: "Livro aberto", spread: true, img: true },
-  "daggerheart-pergaminho": { label: "Pergaminho enrolado", spread: false, img: true },
+  "daggerheart-livro": { label: "Livro aberto", spread: true, img: true, closed: false },
+  "daggerheart-pergaminho": { label: "Pergaminho enrolado", spread: false, img: true, closed: false },
   "daggerheart-cartaz": { label: "Cartaz de missões", spread: false, img: true },
-  "daggerheart-carta": { label: "Carta", spread: false, img: true },
+  "daggerheart-carta": { label: "Carta", spread: false, img: true, closed: false },
   "cityofmist-pasta": { label: "Pasta de arquivo", spread: false },
   "cityofmist-caderno": { label: "Caderno de detetive", spread: true },
   "cityofmist-quadro": { label: "Quadro de pistas", spread: false },
@@ -62,6 +63,21 @@ export const SUPPORTS = {
   "eem-diario": { label: "Diário de explorador", spread: true },
   "eem-carta": { label: "Carta dobrada", spread: false }
 };
+export const FONTS = {
+  "Signika": "Padrão do Foundry",
+  "Caveat": "Caveat (manuscrita)", "Kalam": "Kalam (manuscrita)", "Homemade Apple": "Homemade Apple (manuscrita)",
+  "IM Fell English": "IM Fell English (livro antigo)", "Cinzel": "Cinzel (livro antigo)",
+  "MedievalSharp": "MedievalSharp (medieval)", "Uncial Antiqua": "Uncial Antiqua (medieval)",
+  "Special Elite": "Special Elite (máquina de escrever)", "Courier Prime": "Courier Prime (máquina de escrever)"
+};
+const FONT_DEFAULTS = {
+  generico: { title: "Cinzel", body: "IM Fell English", notes: "Caveat" },
+  daggerheart: { title: "Cinzel", body: "IM Fell English", notes: "Caveat" },
+  cityofmist: { title: "Special Elite", body: "Courier Prime", notes: "Kalam" },
+  litm: { title: "Uncial Antiqua", body: "IM Fell English", notes: "Homemade Apple" },
+  eem: { title: "MedievalSharp", body: "IM Fell English", notes: "Kalam" }
+};
+export const defaultFonts = (theme) => ({ ...(FONT_DEFAULTS[theme] ?? FONT_DEFAULTS.generico) });
 export const FX = {
   falha: { fogo: "Fogo", punhal: "Punhal", rasgo: "Rasgo" },
   sucesso: { selo: "Selo de cera", iluminada: "Página iluminada", estandarte: "Estandarte" },
@@ -84,6 +100,7 @@ export function defaultQuest(title = "Nova quest") {
     status: "disponivel", emblem: EMBLEMS[Math.floor(Math.random() * EMBLEMS.length)],
     theme, support: THEMES[theme].supports[0],
     pinSet: Object.keys(PIN_SETS).find(k => PIN_SETS[k].theme === theme) ?? "generico",
+    fonts: defaultFonts(theme),
     stage: 0,
     stages: [{ id: id(), title: "Etapa 1", objectives: [] }],
     clock: { enabled: false, size: 6, value: 0 },

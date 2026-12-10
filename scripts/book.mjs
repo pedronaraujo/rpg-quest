@@ -1,7 +1,7 @@
 // O livro da quest (ApplicationV2): capa, NPCs, dicas, anotações e páginas
 // personalizadas; modo de edição e modo de visualização.
 import {
-  MOD, STATUS, EMBLEMS, PIN_SETS, ROLES, THEMES, SUPPORTS, FX, OWN,
+  MOD, STATUS, EMBLEMS, PIN_SETS, FONTS, defaultFonts, ROLES, THEMES, SUPPORTS, FX, OWN,
   getQuest, saveQuest, canSee, groupedOptions, supportTheme, id, vis, questFormat, stageProgress, pinIcon
 } from "./data.mjs";
 import { requestNote, broadcastFx, broadcastFly } from "./socket.mjs";
@@ -10,7 +10,7 @@ import { svgHeader } from "./ui.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 const e = (s) => foundry.utils.escapeHTML(String(s ?? ""));
-const PAGE_LABEL = { capa: "Capa", npcs: "NPCs-chave", dicas: "Dicas e informações", anotacoes: "Anotações dos jogadores" };
+const PAGE_LABEL = { capa: "Resumo", npcs: "NPCs-chave", dicas: "Dicas e informações", anotacoes: "Anotações dos jogadores" };
 
 export class QuestBook extends ApplicationV2 {
   static instances = new Map();
@@ -26,6 +26,7 @@ export class QuestBook extends ApplicationV2 {
     this.entry = entry;
     this.edit = false;
     this.page = 0;
+    this.opened = false;
   }
 
   static DEFAULT_OPTIONS = {
@@ -55,8 +56,17 @@ export class QuestBook extends ApplicationV2 {
     this.page -= this.page % per;
     const shown = pages.slice(this.page, this.page + per);
     const editable = this.edit;
+    const f = q.fonts ?? defaultFonts(q.theme);
+    const fontVars = `--rq-font-title:'${f.title}',serif;--rq-font-body:'${f.body}',serif;--rq-font-notes:'${f.notes}',cursive;`;
+    if (sup.closed && !this.opened) return `
+    <div class="rq-book rq-closed rq-theme-${q.theme} rq-support-${q.support}" style="${fontVars}">
+      <button type="button" class="rq-cover-closed" data-rq="open-book" title="Abrir">
+        <img class="rq-closed-emblem" src="modules/${MOD}/assets/emblems/${q.emblem}.svg" alt="">
+        <span class="rq-closed-title">${e(q.title)}</span>
+      </button>
+    </div>`;
     return `
-    <div class="rq-book rq-theme-${q.theme} rq-support-${q.support} ${sup.spread ? "rq-spread" : "rq-single"} ${editable ? "rq-editing" : "rq-viewing"}">
+    <div class="rq-book rq-theme-${q.theme} rq-support-${q.support} ${sup.spread ? "rq-spread" : "rq-single"} ${editable ? "rq-editing" : "rq-viewing"} ${sup.closed ? "rq-opening" : ""}" style="${fontVars}">
       <div class="rq-toolbar">
         <button type="button" class="rq-icon-btn" data-rq="toggle-edit" title="${editable ? "Modo de visualização" : "Modo de edição"}">
           <span class="rq-ico rq-ico-${editable ? "ver" : "editar"}"></span></button>
@@ -199,7 +209,7 @@ export class QuestBook extends ApplicationV2 {
       const author = game.users.get(n.author)?.name ?? "?";
       const date = new Date(n.date).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
       return `<article class="rq-note ${n.private ? "private" : ""}">
-        <header><span>${e(author)} · ${date}</span>
+        <header>
           ${this.edit && mine ? `<span class="rq-note-tools">
             <button type="button" class="rq-mini" data-rq="note-lock" data-id="${n.id}" title="${n.private ? "Particular — clique para mostrar a todos" : "Visível a todos — clique para tornar particular"}">${n.private ? "🔒" : "🔓"}</button>
             <button type="button" class="rq-mini" data-rq="note-move" data-id="${n.id}" data-d="-1">▲</button>
@@ -207,6 +217,7 @@ export class QuestBook extends ApplicationV2 {
             <button type="button" class="rq-mini" data-rq="note-del" data-id="${n.id}">✕</button></span>` : n.private ? "<span>🔒</span>" : ""}
         </header>
         ${this.edit && mine ? `<textarea class="rq-input" data-field="note" data-id="${n.id}" rows="3">${e(n.text)}</textarea>` : `<p>${e(n.text).replace(/\n/g, "<br>")}</p>`}
+        <footer class="rq-sign">— ${e(author)}, ${date}</footer>
       </article>`;
     }).join("");
     return `<div class="rq-notes">${list || `<p class="rq-empty">Nenhuma anotação ainda.</p>`}</div>
@@ -259,6 +270,10 @@ export class QuestBook extends ApplicationV2 {
     const d = el.dataset;
     const eid = this.entry.id;
     switch (d.rq) {
+      case "open-book":
+        this.element?.querySelector(".rq-book")?.classList.add("rq-unfolding");
+        setTimeout(() => { this.opened = true; this.render(); }, 450);
+        return;
       case "toggle-edit": this.edit = !this.edit; return this.render();
       case "prev": this.page -= SUPPORTS[this.q.support]?.spread ? 2 : 1; return this.render();
       case "next": this.page += SUPPORTS[this.q.support]?.spread ? 2 : 1; return this.flip();
@@ -397,6 +412,10 @@ export class QuestBook extends ApplicationV2 {
         <p class="hint">Qualquer tema, suporte ou pin funciona com qualquer sistema de jogo; os menus só estão agrupados por sistema.</p>
         <label>Emblema <select name="emblem">${EMBLEMS.map(m => `<option ${m === q.emblem ? "selected" : ""}>${m}</option>`).join("")}</select></label>
       </fieldset>
+      <fieldset><legend>Fontes</legend>
+        ${["title", "body", "notes"].map(k => `<label>${{ title: "Título", body: "Texto do mestre", notes: "Anotações" }[k]}
+          <select name="font-${k}">${Object.entries(FONTS).map(([v, l]) => `<option value="${v}" style="font-family:'${v}'" ${(q.fonts ?? defaultFonts(q.theme))[k] === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>`).join("")}
+      </fieldset>
       <fieldset><legend>Revelação da quest</legend><button type="button" data-vis>Escolher jogadores…</button></fieldset>
       <fieldset><legend>Relógio</legend>
         <label><input type="checkbox" name="clockOn" ${q.clock.enabled ? "checked" : ""}> Usar relógio</label>
@@ -413,6 +432,7 @@ export class QuestBook extends ApplicationV2 {
       const f = new foundry.applications.ux.FormDataExtended(form).object;
       return (qq) => {
         qq.theme = f.theme; qq.support = f.support; qq.pinSet = f.pinSet;
+        qq.fonts = { title: f["font-title"], body: f["font-body"], notes: f["font-notes"] };
         qq.emblem = f.emblem;
         qq.clock.enabled = f.clockOn; qq.clock.size = Number(f.clockSize) || 6;
         for (const k of ["falha", "sucesso", "etapa"]) { qq.fx[k] = f[`fx-${k}`]; qq.fx.frases[k] = f[`frase-${k}`]; qq.fx.sons[k] = f[`som-${k}`]; }

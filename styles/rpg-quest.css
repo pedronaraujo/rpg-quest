@@ -75,9 +75,19 @@
 .rq-drop { margin-top: 12px; padding: 16px; border: 2px dashed var(--rq-edge); text-align: center; border-radius: 8px; opacity: .7; }
 .rq-drop.over { background: rgba(176,125,28,.2); opacity: 1; }
 
-.rq-note { background: rgba(255,250,230,.55); border-left: 4px solid var(--rq-accent); padding: 6px 10px; margin-bottom: 8px; }
-.rq-note.private { border-left-color: #555; background: rgba(0,0,0,.06); }
-.rq-note header { display: flex; justify-content: space-between; font-size: .8em; opacity: .75; }
+/* Anotações: escritas à mão direto no papel, sem caixa */
+.rq-note { position: relative; padding: 4px 0 10px; margin-bottom: 10px; background: none; border: none;
+  font-family: var(--rq-font-notes); font-size: 1.35em; line-height: 1.25; color: #2a2a5c; }
+.rq-note + .rq-note::before { content: ""; position: absolute; top: -6px; left: 15%; right: 15%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(42,42,92,.45), transparent); }
+.rq-note p { margin: 0; }
+.rq-note.private { color: #4a3a2a; }
+.rq-note.private .rq-sign::after { content: " · particular"; }
+.rq-note header { position: absolute; top: 0; right: 0; }
+.rq-sign { text-align: right; font-size: .75em; opacity: .7; margin-top: 2px; }
+.rq-note .rq-input { font-family: var(--rq-font-notes); font-size: 1em; color: inherit; background: rgba(255,255,255,.18); border: 1px dashed rgba(42,42,92,.3); }
+.rq-page { font-family: var(--rq-font-body); }
+.rq-page-head h2, .rq-title, .rq-stage h3 { font-family: var(--rq-font-title); }
 .rq-empty { opacity: .6; font-style: italic; }
 .rq-input { width: 100%; background: rgba(255,255,255,.35); border: 1px solid rgba(43,29,14,.35); color: var(--rq-ink); font-family: inherit; }
 .rq-title-input { font-size: 1.6em; text-align: center; font-family: var(--rq-font-title); }
@@ -198,3 +208,19 @@
 .rq-support-daggerheart-cartaz .rq-pages { --rq-art: url("../assets/supports/daggerheart-cartaz.webp"); aspect-ratio: 1000 / 1375; padding: 16% 15% 17% 12%; }
 .rq-support-daggerheart-carta .rq-pages { --rq-art: url("../assets/supports/daggerheart-carta.webp"); aspect-ratio: 1000 / 1315; padding: 13% 18% 17% 13%; }
 .rq-book:has(.rq-art) { background: transparent; }
+
+/* ---------- Capa fechada ---------- */
+.rq-book.rq-closed { display: grid; place-items: center; background: transparent; }
+.rq-cover-closed { position: relative; height: 100%; max-width: 100%; aspect-ratio: var(--rq-closed-ratio, 3 / 4); padding: 0; border: none; cursor: pointer;
+  background: var(--rq-closed-art) center / 100% 100% no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; transition: transform .2s; }
+.rq-cover-closed:hover { transform: scale(1.015); box-shadow: none; }
+.rq-closed-emblem { width: 22%; border: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)) sepia(.6) brightness(1.1); }
+.rq-closed-title { font-family: var(--rq-font-title); font-size: 2.2em; color: #f2d58a; text-shadow: 0 2px 3px #000; max-width: 70%; text-align: center; }
+.rq-book.rq-unfolding .rq-cover-closed { transform: perspective(1200px) rotateY(-80deg) scale(.9); opacity: 0; transition: .45s ease-in; transform-origin: left center; }
+.rq-book.rq-opening .rq-pages { animation: rq-open-in .45s ease-out; }
+@keyframes rq-open-in { from { transform: scaleX(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.rq-support-daggerheart-livro .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-livro-fechado.webp"); }
+.rq-support-daggerheart-pergaminho .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-pergaminho-fechado.webp"); --rq-closed-ratio: 3 / 2; }
+.rq-support-daggerheart-pergaminho .rq-closed-title { color: var(--rq-ink); text-shadow: none; font-size: 1.5em; }
+.rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-carta-fechado.webp"); --rq-closed-ratio: 3 / 2; }
+.rq-support-daggerheart-carta .rq-closed-title { color: var(--rq-ink); text-shadow: none; font-size: 1.6em; }
