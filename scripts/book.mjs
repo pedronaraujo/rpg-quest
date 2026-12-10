@@ -233,6 +233,17 @@ export class QuestBook extends ApplicationV2 {
 
   // ---------- Interações ----------
   bind(html) {
+    if (SUPPORTS[this.q?.support]?.screen) {
+      const area = html.querySelector(".rq-pages");
+      let sx = null;
+      area?.addEventListener("pointerdown", (ev) => { if (!ev.target.closest("button,input,textarea,select")) sx = ev.clientX; });
+      area?.addEventListener("pointerup", (ev) => {
+        if (sx === null) return; const dx = ev.clientX - sx; sx = null;
+        if (Math.abs(dx) < 40) return;
+        const btn = html.querySelector(dx < 0 ? '[data-rq="next"]' : '[data-rq="prev"]');
+        btn?.click();
+      });
+    }
     html.querySelector("[data-drag]")?.addEventListener("pointerdown", (ev) => {
       ev.preventDefault();
       const sx = ev.clientX, sy = ev.clientY, { left, top } = this.position;
@@ -291,9 +302,9 @@ export class QuestBook extends ApplicationV2 {
       case "noop": return;
       case "close": this.opened = false; return this.close();
       case "toggle-edit": this.edit = !this.edit; return this.render();
-      case "prev": this.page -= SUPPORTS[this.q.support]?.spread ? 2 : 1; return this.render();
-      case "next": this.page += SUPPORTS[this.q.support]?.spread ? 2 : 1; return this.flip();
-      case "goto": this.page = Number(d.i); return this.flip();
+      case "prev": { const n = this.page - (SUPPORTS[this.q.support]?.spread ? 2 : 1); return this.flip(n, -1); }
+      case "next": { const n = this.page + (SUPPORTS[this.q.support]?.spread ? 2 : 1); return this.flip(n, 1); }
+      case "goto": { const n = Number(d.i); return this.flip(n, n >= this.page ? 1 : -1); }
       case "settings": return this.openSettings();
       case "vis": return this.editVisibility(d.path);
       case "note-add": return requestNote({ entryId: eid, op: "create", text: "", private: false });
@@ -343,10 +354,22 @@ export class QuestBook extends ApplicationV2 {
     }
   }
 
-  flip() {
-    this.element?.querySelector(".rq-pages")?.classList.add("rq-flipping");
-    setTimeout(() => this.render(), 260);
+  /** Troca de página: livro/papel vira a página; celular/computador troca de tela (deslize). */
+  flip(next, dir = 1) {
+    const screen = SUPPORTS[this.q.support]?.screen;
+    const area = this.element?.querySelector(".rq-area");
+    this.page = next;
+    if (!area) return this.render();
+    area.classList.add(screen ? (dir > 0 ? "rq-swipe-out-l" : "rq-swipe-out-r") : "rq-flipping");
+    setTimeout(async () => {
+      await this.render();
+      const a = this.element?.querySelector(".rq-area");
+      if (!a) return;
+      const cls = screen ? (dir > 0 ? "rq-swipe-in-r" : "rq-swipe-in-l") : "rq-flip-in";
+      a.classList.add(cls); setTimeout(() => a.classList.remove(cls), 320);
+    }, screen ? 180 : 260);
   }
+
 
   async onDrop(ev) {
     ev.preventDefault();

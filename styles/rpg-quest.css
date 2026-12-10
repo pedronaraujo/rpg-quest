@@ -194,6 +194,9 @@
 /* Etapa: página virando */
 .rq-fx-etapa { background: rgba(0,0,0,.3); }
 .rq-fx-virar .rq-fx-paper { transform-origin: left center; animation: rq-turn 1.1s .3s; }
+/* Etapa em tela: deslize para a próxima tela */
+.rq-fx-deslize .rq-fx-paper { animation: rq-swipe-step 1.1s .3s ease-in-out; }
+@keyframes rq-swipe-step { 45% { transform: translateX(-12%); opacity: .2; } 55% { transform: translateX(12%); opacity: .2; } }
 /* Telas: rachar e apagar / notificação */
 .rq-fx-tela .rq-fx-paper { animation: rq-glitch .12s 6 .6s, rq-off .6s 1.6s forwards; }
 .rq-crack { position: absolute; inset: 20%; z-index: 2; background:
@@ -366,3 +369,15 @@
 .rq-support-eem-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/eem-carta-fechado.webp"); --rq-closed-ratio: 1000 / 757; --rq-cr: 1.321; }
 .rq-support-eem-carta .rq-closed-title { left: 36%; top: 30%; width: 34%; font-size: 1.5em; color: #3d3218; text-shadow: none; transform: translate(-50%, -50%) rotate(-14deg); }
 .rq-support-eem-carta .rq-closed-emblem { left: 66%; top: 70%; width: 8%; filter: brightness(.3) sepia(1) saturate(2); opacity: .7; transform: translate(-50%, -50%) rotate(-14deg); }
+
+/* Troca de página: papel vira; telas deslizam como apps */
+.rq-area.rq-flipping { transition: transform .26s ease, opacity .26s ease; transform: perspective(1400px) rotateY(-14deg); opacity: .2; transform-origin: left center; }
+.rq-area.rq-flip-in { animation: rq-open-in .3s ease-out; }
+.rq-area.rq-swipe-out-l { transition: transform .18s ease-in, opacity .18s; transform: translateX(-30%); opacity: 0; }
+.rq-area.rq-swipe-out-r { transition: transform .18s ease-in, opacity .18s; transform: translateX(30%); opacity: 0; }
+.rq-area.rq-swipe-in-r { animation: rq-swipe-r .3s ease-out; } .rq-area.rq-swipe-in-l { animation: rq-swipe-l .3s ease-out; }
+@keyframes rq-swipe-r { from { transform: translateX(30%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rq-swipe-l { from { transform: translateX(-30%); opacity: 0; } to { transform: none; opacity: 1; } }
+.rq-pages.rq-art { overflow: hidden; }
+/* Telas: setas viram pontinhos de app e a borda não brilha como papel */
+.rq-book[class*="cityofmist-celular"] .rq-edge:hover, .rq-book[class*="cityofmist-computador"] .rq-edge:hover { background: none !important; }

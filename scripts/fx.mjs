@@ -10,6 +10,7 @@ function variant(q, kind, style) {
   const sup = SUPPORTS[q.support] ?? {};
   if (sup.screen && kind === "falha") return "tela";
   if (sup.screen && kind === "sucesso") return "notificacao";
+  if (sup.screen && kind === "etapa") return "deslize";
   if (kind === "sucesso" && style === "selo" && /^cityofmist-(pasta|caderno|quadro)/.test(q.support)) return "carimbo";
   return style;
 }
@@ -17,7 +18,7 @@ function variant(q, kind, style) {
 function soundFor(q, kind, v) {
   const custom = q.fx.sons?.[kind];
   if (custom) return custom;
-  const name = kind === "etapa" ? "etapa-pagina" : `${kind}-${v}`;
+  const name = kind === "etapa" ? (v === "deslize" ? "etapa-tela" : "etapa-pagina") : `${kind}-${v}`;
   return `modules/${MOD}/assets/sounds/${name}.ogg`;
 }
 
