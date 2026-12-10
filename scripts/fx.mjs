@@ -35,7 +35,7 @@ export function playFx({ entryId, kind, local = false, questData = null }) {
   const paper = (extra = "") => `<div class="rq-fx-paper ${art ? "rq-has-art" : ""} ${extra}" style="${art ? `background-image:url('${art}')` : ""}">
       ${art ? "" : `<img class="rq-fx-emblem" src="${emblem}" alt=""><div class="rq-fx-title">${e(q.title)}</div>`}</div>`;
   const extras = {
-    fogo: `<div class="rq-char"></div><div class="rq-embers"></div><div class="rq-smoke"></div>`,
+    fogo: `<div class="rq-char"></div><div class="rq-burn-edge"></div><div class="rq-embers"></div><div class="rq-smoke"></div>`,
     punhal: `<svg class="rq-dagger" viewBox="0 0 40 160"><path d="M20 0l8 100H12z" fill="#cfd3d6" stroke="#333" stroke-width="2"/><rect x="2" y="100" width="36" height="8" rx="3" fill="#6b4a22"/><rect x="15" y="108" width="10" height="38" rx="3" fill="#3b2612"/><circle cx="20" cy="152" r="7" fill="#6b4a22"/></svg>`,
     selo: `<div class="rq-ring"></div><div class="rq-seal"><img src="${emblem}" alt=""></div>`,
     carimbo: `<div class="rq-stamp">CASO ENCERRADO</div>`,
@@ -46,7 +46,7 @@ export function playFx({ entryId, kind, local = false, questData = null }) {
   };
   const root = document.createElement("div");
   root.className = `rq-fx rq-fx-${kind} rq-fx-${v} rq-theme-${q.theme}`;
-  root.innerHTML = `<div class="rq-fx-stage"><div class="rq-fx-object">
+  root.innerHTML = `<div class="rq-fx-stage"><div class="rq-fx-object" style="${art ? `--rq-fx-art:url('${art}')` : "--rq-fx-art:linear-gradient(#000,#000)"}">
       ${paper(v === "rasgo" ? "rq-tear-a" : "")}${v === "rasgo" ? paper("rq-tear-b") : ""}${extras[v] ?? ""}
     </div></div>
     ${phrase ? `<div class="rq-fx-phrase"><span>${e(phrase)}</span></div>` : ""}
