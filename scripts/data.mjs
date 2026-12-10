@@ -109,7 +109,7 @@ export function defaultQuest(title = "Nova quest") {
     customPages: [],
     fx: { falha: "fogo", sucesso: "selo", etapa: "virar",
       frases: { falha: "A missão fracassou.", sucesso: "Missão cumprida!", etapa: "A jornada continua..." },
-      sons: { falha: "sounds/lock.wav", sucesso: "sounds/notify.wav", etapa: "sounds/drums.wav" } }
+      sons: { falha: "", sucesso: "", etapa: "" } }
   };
 }
 

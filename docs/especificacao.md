@@ -119,6 +119,12 @@ O mestre **não escolhe o formato**. Ele cria a quest e vai montando a estrutura
 - Cada quest guarda a animação, a frase e o som escolhidos.
 - **Botão "Pré-visualizar"** (só o mestre vê): roda a animação localmente para testar.
 
+### Animações aprovadas (10/12/2026)
+Falha: fogo (tosta das bordas, brasas, fumaça), punhal (crava, tela treme, documento fica torto), rasgo (duas metades caem). Sucesso: selo de cera (carimba, anel de brilho), página iluminada (brilho pulsante, vagalumes), estandarte (desce e balança). Etapa: página virando + pin voando com rastro dourado. Variações: celular/computador — falha racha e apaga, sucesso vira notificação "caso encerrado"; pasta/caderno/quadro do City of Mist — selo vira carimbo vermelho. As animações usam a arte do suporte da quest.
+
+### Sons (gerados pelo Pedro no Flora)
+`assets/sounds/`: falha-fogo, falha-punhal, falha-rasgo, falha-tela, sucesso-selo, sucesso-carimbo, sucesso-iluminada, sucesso-estandarte, sucesso-notificacao, etapa-pagina (.ogg). O mestre pode trocar o som de cada quest.
+
 ## 10. Painel lateral
 
 - Lista as quests com emblema, status e progresso.
