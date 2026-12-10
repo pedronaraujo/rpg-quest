@@ -16,7 +16,11 @@ export const PIN_SETS = {
   "daggerheart-brasao": { label: "Brasão heroico", ext: "png", theme: "daggerheart" },
   "daggerheart-pergaminho": { label: "Selo de pergaminho", ext: "png", theme: "daggerheart" },
   "daggerheart-lanterna": { label: "Lanterna de viagem", ext: "png", theme: "daggerheart" },
-  "daggerheart-moeda": { label: "Moeda gravada", ext: "png", theme: "daggerheart" }
+  "daggerheart-moeda": { label: "Moeda gravada", ext: "png", theme: "daggerheart" },
+  "cityofmist-alfinete": { label: "Alfinete de quadro", ext: "png", theme: "cityofmist" },
+  "cityofmist-neon": { label: "Placa de rua neon", ext: "png", theme: "cityofmist" },
+  "cityofmist-distintivo": { label: "Distintivo de detetive", ext: "png", theme: "cityofmist" },
+  "cityofmist-celular": { label: "Pin de celular", ext: "png", theme: "cityofmist" }
 };
 export const ROLES = ["Contratante", "Informante", "Aliado", "Suspeito", "Alvo", "Adversário"];
 
