@@ -33,6 +33,6 @@
   ],
   "socket": true,
   "url": "https://github.com/pedronaraujo/rpg-quest",
-  "manifest": "https://github.com/pedronaraujo/rpg-quest/releases/download/v0.1.0/module.json",
-  "download": "https://github.com/pedronaraujo/rpg-quest/releases/download/v0.1.0/rpg-quest.zip"
+  "manifest": "https://raw.githubusercontent.com/pedronaraujo/rpg-quest/v0.1-base/module.json",
+  "download": "https://github.com/pedronaraujo/rpg-quest/raw/v0.1-base/dist/rpg-quest.zip"
 }
