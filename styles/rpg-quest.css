@@ -314,8 +314,8 @@
 .rq-support-litm-caderno .rq-closed-title { left: 46%; top: 30%; width: 56%; font-size: 1.9em; color: #e8d3a6; text-shadow: 0 1px 0 #2a170b, 0 2px 4px #000; }
 .rq-support-litm-caderno .rq-closed-emblem { left: 46%; top: 70%; width: 18%; filter: sepia(1) saturate(1.4) brightness(.85) drop-shadow(0 2px 2px #000); }
 .rq-support-litm-pergaminho .rq-cover-closed { --rq-closed-art: url("../assets/supports/litm-pergaminho-fechado.webp"); --rq-closed-ratio: 1000 / 604; --rq-cr: 1.6556; }
-.rq-support-litm-pergaminho .rq-closed-title { left: 47.5%; top: 87%; width: 15%; font-size: 1.15em; line-height: 1.05; color: #3b2612; text-shadow: 0 1px 0 rgba(255,240,210,.5); }
-.rq-support-litm-pergaminho .rq-closed-emblem { left: 47.5%; top: 72%; width: 6%; filter: brightness(.25) sepia(1) saturate(2); opacity: .8; }
+.rq-support-litm-pergaminho .rq-closed-title { left: 46.7%; top: 88%; width: 11%; transform: translate(-50%, -50%) rotate(9deg); font-size: 1.15em; line-height: 1.05; color: #3b2612; text-shadow: 0 1px 0 rgba(255,240,210,.5); }
+.rq-support-litm-pergaminho .rq-closed-emblem { left: 47.6%; top: 77%; width: 5.5%; transform: translate(-50%, -50%) rotate(9deg); filter: brightness(.25) sepia(1) saturate(2); opacity: .8; }
 .rq-support-litm-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/litm-carta-fechado.webp"); --rq-closed-ratio: 1000 / 655; --rq-cr: 1.5267; }
 .rq-support-litm-carta .rq-closed-title { left: 46%; top: 30%; width: 62%; font-size: 1.9em; color: #2d2416; text-shadow: none; }
 .rq-support-litm-carta .rq-closed-emblem { left: 84%; top: 67%; width: 8%; filter: brightness(.2) sepia(1) saturate(3) hue-rotate(60deg); opacity: .55; }
