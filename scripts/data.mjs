@@ -11,6 +11,13 @@ export const STATUS = {
   falhou: "Falhou"
 };
 export const EMBLEMS = ["espada", "chave", "lua", "coroa", "olho", "estrela", "caveira", "torre"];
+export const PIN_SETS = {
+  generico: { label: "Genérico (provisório)", ext: "svg", theme: null },
+  "daggerheart-brasao": { label: "Brasão heroico", ext: "png", theme: "daggerheart" },
+  "daggerheart-pergaminho": { label: "Selo de pergaminho", ext: "png", theme: "daggerheart" },
+  "daggerheart-lanterna": { label: "Lanterna de viagem", ext: "png", theme: "daggerheart" },
+  "daggerheart-moeda": { label: "Moeda gravada", ext: "png", theme: "daggerheart" }
+};
 export const ROLES = ["Contratante", "Informante", "Aliado", "Suspeito", "Alvo", "Adversário"];
 
 export const THEMES = {
@@ -55,7 +62,8 @@ export function defaultQuest(title = "Nova quest") {
   return {
     title, description: "", descVis: vis(), vis: vis(),
     status: "disponivel", emblem: EMBLEMS[Math.floor(Math.random() * EMBLEMS.length)],
-    theme, support: THEMES[theme].supports[0], pinSet: "generico",
+    theme, support: THEMES[theme].supports[0],
+    pinSet: Object.keys(PIN_SETS).find(k => PIN_SETS[k].theme === theme) ?? "generico",
     stage: 0,
     stages: [{ id: id(), title: "Etapa 1", objectives: [] }],
     clock: { enabled: false, size: 6, value: 0 },
@@ -92,7 +100,8 @@ export function pinIcon(q, obj) {
   if (obj?.done && st !== "falhou") st = "concluida";
   const custom = game.settings.get(MOD, "customIcons")?.[st];
   if (custom) return custom;
-  return `modules/${MOD}/assets/pins/${q.pinSet}/${st}-${q.emblem}.svg`;
+  const set = PIN_SETS[q.pinSet] ? q.pinSet : "generico";
+  return `modules/${MOD}/assets/pins/${set}/${st}-${q.emblem}.${PIN_SETS[set].ext}`;
 }
 
 /** Grava a quest (somente o mestre grava; jogadores pedem via socket). */

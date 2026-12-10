@@ -1,7 +1,7 @@
 // O livro da quest (ApplicationV2): capa, NPCs, dicas, anotações e páginas
 // personalizadas; modo de edição e modo de visualização.
 import {
-  MOD, STATUS, EMBLEMS, ROLES, THEMES, SUPPORTS, FX, OWN,
+  MOD, STATUS, EMBLEMS, PIN_SETS, ROLES, THEMES, SUPPORTS, FX, OWN,
   getQuest, saveQuest, canSee, id, vis, questFormat, stageProgress, pinIcon
 } from "./data.mjs";
 import { requestNote, broadcastFx, broadcastFly } from "./socket.mjs";
@@ -394,6 +394,7 @@ export class QuestBook extends ApplicationV2 {
       <fieldset><legend>Aparência</legend>
         <label>Tema <select name="theme">${opt(THEMES, q.theme)}</select></label>
         <label>Suporte <select name="support">${opt(sups, q.support)}</select></label>
+        <label>Pins <select name="pinSet">${opt(Object.fromEntries(Object.entries(PIN_SETS).filter(([, v]) => !v.theme || v.theme === q.theme)), q.pinSet)}</select></label>
         <label>Emblema <select name="emblem">${EMBLEMS.map(m => `<option ${m === q.emblem ? "selected" : ""}>${m}</option>`).join("")}</select></label>
       </fieldset>
       <fieldset><legend>Revelação da quest</legend><button type="button" data-vis>Escolher jogadores…</button></fieldset>
@@ -411,8 +412,10 @@ export class QuestBook extends ApplicationV2 {
     const collect = (form) => {
       const f = new foundry.applications.ux.FormDataExtended(form).object;
       return (qq) => {
-        if (f.theme !== qq.theme) { qq.theme = f.theme; qq.support = THEMES[f.theme].supports[0]; }
-        else qq.support = f.support;
+        if (f.theme !== qq.theme) {
+          qq.theme = f.theme; qq.support = THEMES[f.theme].supports[0];
+          qq.pinSet = Object.keys(PIN_SETS).find(k => PIN_SETS[k].theme === f.theme) ?? "generico";
+        } else { qq.support = f.support; qq.pinSet = f.pinSet; }
         qq.emblem = f.emblem;
         qq.clock.enabled = f.clockOn; qq.clock.size = Number(f.clockSize) || 6;
         for (const k of ["falha", "sucesso", "etapa"]) { qq.fx[k] = f[`fx-${k}`]; qq.fx.frases[k] = f[`frase-${k}`]; qq.fx.sons[k] = f[`som-${k}`]; }

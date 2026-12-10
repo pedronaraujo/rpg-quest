@@ -26,7 +26,8 @@ Módulo para Foundry VTT que marca no mapa da campanha onde estão as missões, 
 - Os ícones de cada status podem ser substituídos por imagens enviadas pelo mestre.
 - **Temas de ícones prontos:** genérico (exclamação dourada), Daggerheart, City of Mist, Legend in the Mist e Land of Eem.
 - **Cada sistema tem mais de um conjunto de ícones** (ex.: 2 a 3 variações por sistema). O mestre escolhe o conjunto padrão do mundo e pode trocar em cada quest.
-  - ⚠️ **Os ícones não serão gerados agora.** Cada conjunto será proposto depois, e o mestre aprova um por um.
+  - ✅ **Daggerheart aprovado (10/12/2026):** Brasão heroico, Selo de pergaminho, Lanterna de viagem e Moeda gravada, pintados à mão. A bolinha do emblema fica escura em disponível/andamento, **verde na conclusão e vermelha na falha**.
+  - ⚠️ **Os demais conjuntos ainda não foram gerados.** Cada conjunto será proposto depois, e o mestre aprova um por um.
 
 ## 3. Formato da quest (reconhecido automaticamente)
 
