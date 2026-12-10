@@ -1,0 +1,13 @@
+name: Release
+on:
+  release:
+    types: [published]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: zip -r rpg-quest.zip module.json scripts styles assets lang README.md
+      - uses: softprops/action-gh-release@v2
+        with: { files: "rpg-quest.zip\nmodule.json" }

@@ -1,0 +1,138 @@
+// Modelo de dados: cada quest é um JournalEntry com flags["rpg-quest"].quest.
+// Cada objetivo tem uma JournalEntryPage própria; a permissão da página
+// controla quem vê o pin daquele objetivo (revelação por jogador).
+export const MOD = "rpg-quest";
+export const OWN = CONST.DOCUMENT_OWNERSHIP_LEVELS;
+
+export const STATUS = {
+  disponivel: "Disponível",
+  andamento: "Em andamento",
+  concluida: "Concluída",
+  falhou: "Falhou"
+};
+export const EMBLEMS = ["espada", "chave", "lua", "coroa", "olho", "estrela", "caveira", "torre"];
+export const ROLES = ["Contratante", "Informante", "Aliado", "Suspeito", "Alvo", "Adversário"];
+
+export const THEMES = {
+  generico:  { label: "Genérico", supports: ["livro"] },
+  daggerheart: { label: "Daggerheart", supports: ["livro", "pergaminho", "cartaz", "carta"] },
+  cityofmist: { label: "City of Mist", supports: ["pasta", "caderno-detetive", "quadro-pistas", "celular", "computador"] },
+  litm: { label: "Legend in the Mist", supports: ["caderno-couro", "pergaminho", "tabua", "carta"] },
+  eem: { label: "Land of Eem", supports: ["livro-ilustrado", "diario", "carta"] }
+};
+export const SUPPORTS = {
+  "livro": { label: "Livro", spread: true },
+  "pergaminho": { label: "Pergaminho", spread: false },
+  "cartaz": { label: "Cartaz de missões", spread: false },
+  "carta": { label: "Carta", spread: false },
+  "pasta": { label: "Pasta de arquivo", spread: false },
+  "caderno-detetive": { label: "Caderno de detetive", spread: true },
+  "quadro-pistas": { label: "Quadro de pistas", spread: false },
+  "celular": { label: "Celular", spread: false },
+  "computador": { label: "Computador", spread: false },
+  "caderno-couro": { label: "Caderno de couro", spread: true },
+  "tabua": { label: "Tábua entalhada", spread: false },
+  "livro-ilustrado": { label: "Livro ilustrado", spread: true },
+  "diario": { label: "Diário de explorador", spread: true }
+};
+export const FX = {
+  falha: { fogo: "Fogo", punhal: "Punhal", rasgo: "Rasgo" },
+  sucesso: { selo: "Selo de cera", iluminada: "Página iluminada", estandarte: "Estandarte" },
+  etapa: { virar: "Página virando" }
+};
+
+export const id = () => foundry.utils.randomID();
+export const vis = (all = false) => ({ all, users: [] });
+
+export function canSee(v, user = game.user) {
+  if (user.isGM) return true;
+  if (!v) return true;
+  return v.all || v.users.includes(user.id);
+}
+
+export function defaultQuest(title = "Nova quest") {
+  const theme = game.settings.get(MOD, "theme");
+  return {
+    title, description: "", descVis: vis(), vis: vis(),
+    status: "disponivel", emblem: EMBLEMS[Math.floor(Math.random() * EMBLEMS.length)],
+    theme, support: THEMES[theme].supports[0], pinSet: "generico",
+    stage: 0,
+    stages: [{ id: id(), title: "Etapa 1", objectives: [] }],
+    clock: { enabled: false, size: 6, value: 0 },
+    npcs: [], hints: [], notes: [],
+    pages: ["capa", "npcs", "dicas", "anotacoes"],
+    customPages: [],
+    fx: { falha: "fogo", sucesso: "selo", etapa: "virar",
+      frases: { falha: "A missão fracassou.", sucesso: "Missão cumprida!", etapa: "A jornada continua..." },
+      sons: { falha: "sounds/lock.wav", sucesso: "sounds/notify.wav", etapa: "sounds/drums.wav" } }
+  };
+}
+
+export const getQuest = (entry) => entry?.getFlag(MOD, "quest");
+export const isQuest = (entry) => !!getQuest(entry);
+export const allQuests = () => game.journal.filter(isQuest);
+
+/** Formato inferido da estrutura (parte 3 da especificação). */
+export function questFormat(q) {
+  const multi = q.stages.length > 1;
+  const counter = q.stages.some(s => s.objectives.length > 1);
+  if (multi && counter) return "Etapas com contador";
+  if (multi) return "Em etapas";
+  if (counter) return "Com contador";
+  return "Simples";
+}
+export function stageProgress(q) {
+  const s = q.stages[q.stage];
+  if (!s) return { done: 0, total: 0 };
+  return { done: s.objectives.filter(o => o.done).length, total: s.objectives.length };
+}
+
+export function pinIcon(q, obj) {
+  let st = q.status;
+  if (obj?.done && st !== "falhou") st = "concluida";
+  const custom = game.settings.get(MOD, "customIcons")?.[st];
+  if (custom) return custom;
+  return `modules/${MOD}/assets/pins/${q.pinSet}/${st}-${q.emblem}.svg`;
+}
+
+/** Grava a quest (somente o mestre grava; jogadores pedem via socket). */
+export async function saveQuest(entry, quest) {
+  await entry.setFlag(MOD, "quest", quest);
+  await syncPins(entry, quest);
+}
+
+/** Sincroniza permissões das páginas (revelação) e ícones dos pins. */
+export async function syncPins(entry, q) {
+  const qVis = q.vis ?? vis();
+  const users = game.users.filter(u => !u.isGM);
+  // Quest inteira
+  const ownership = { default: qVis.all ? OWN.OBSERVER : OWN.NONE };
+  for (const u of users) if (qVis.users.includes(u.id)) ownership[u.id] = OWN.OBSERVER;
+  if (!foundry.utils.objectsEqual(ownership, entry.ownership)) await entry.update({ ownership }, { diff: false, recursive: false });
+
+  const pageUpdates = [];
+  q.stages.forEach((s, si) => s.objectives.forEach(o => {
+    const page = entry.pages.get(o.pageId);
+    if (!page) return;
+    const reachable = si <= q.stage;
+    const own = { default: OWN.NONE };
+    if (reachable) {
+      // O pin só aparece para quem vê a quest E o objetivo.
+      if (o.vis?.all && qVis.all) own.default = OWN.OBSERVER;
+      else for (const u of users) if (canSee(qVis, u) && canSee(o.vis, u)) own[u.id] = OWN.OBSERVER;
+    }
+    pageUpdates.push({ _id: page.id, ownership: own });
+  }));
+  if (pageUpdates.length) await entry.updateEmbeddedDocuments("JournalEntryPage", pageUpdates, { diff: false, recursive: false });
+
+  for (const scene of game.scenes) {
+    const upd = [];
+    for (const n of scene.notes) {
+      if (n.entryId !== entry.id) continue;
+      const obj = q.stages.flatMap(s => s.objectives).find(o => o.pageId === n.pageId);
+      const src = pinIcon(q, obj);
+      if (n.texture.src !== src || n.text !== q.title) upd.push({ _id: n.id, "texture.src": src, text: q.title });
+    }
+    if (upd.length) await scene.updateEmbeddedDocuments("Note", upd);
+  }
+}
