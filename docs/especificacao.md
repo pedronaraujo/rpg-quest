@@ -6,6 +6,8 @@ Módulo para Foundry VTT que marca no mapa da campanha onde estão as missões, 
 
 **Sistemas:** Daggerheart, City of Mist, Legend in the Mist, Land of Eem. O núcleo funciona em qualquer sistema e cada um desses ganha um tema próprio.
 
+> **Temas são independentes do sistema de jogo.** Os menus agrupam temas, suportes e pins por sistema (Sistema > Tema) só para organizar; o mestre pode usar, por exemplo, os pins de Land of Eem numa campanha de Daggerheart.
+
 ---
 
 ## 1. Pins no mapa
@@ -29,7 +31,7 @@ Módulo para Foundry VTT que marca no mapa da campanha onde estão as missões, 
   - ✅ **Daggerheart aprovado (10/12/2026):** Brasão heroico, Selo de pergaminho, Lanterna de viagem e Moeda gravada, pintados à mão. A bolinha do emblema fica escura em disponível/andamento, **verde na conclusão e vermelha na falha**.
   - ✅ **City of Mist aprovado (10/12/2026):** Alfinete de quadro, Placa de rua neon, Distintivo de detetive e Pin de celular, mood pulp de banca.
   - ✅ **Legend in the Mist aprovado (10/12/2026):** Pedra rúnica, Lanterna de névoa, Placa de madeira e Amuleto de folclore, mood conto de folclore.
-  - ⚠️ **Land of Eem ainda não foi gerado.** Cada conjunto será proposto depois, e o mestre aprova um por um.
+  - ✅ **Land of Eem aprovado (10/12/2026):** Bolota de carvalho, Cogumelo de casinha, Folha de mapa e Pena de passarinho, mood fábula de animais. Cada conjunto será proposto depois, e o mestre aprova um por um.
 
 ## 3. Formato da quest (reconhecido automaticamente)
 

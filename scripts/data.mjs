@@ -1,3 +1,6 @@
+// Temas visuais são independentes do sistema de jogo: o menu só os agrupa
+// por sistema (Sistema > Tema). Qualquer pin ou suporte pode ser usado em
+// qualquer mundo.
 // Modelo de dados: cada quest é um JournalEntry com flags["rpg-quest"].quest.
 // Cada objetivo tem uma JournalEntryPage própria; a permissão da página
 // controla quem vê o pin daquele objetivo (revelação por jogador).
@@ -24,7 +27,11 @@ export const PIN_SETS = {
   "litm-pedra": { label: "Pedra rúnica", ext: "png", theme: "litm" },
   "litm-lanterna": { label: "Lanterna de névoa", ext: "png", theme: "litm" },
   "litm-placa": { label: "Placa de madeira", ext: "png", theme: "litm" },
-  "litm-amuleto": { label: "Amuleto de folclore", ext: "png", theme: "litm" }
+  "litm-amuleto": { label: "Amuleto de folclore", ext: "png", theme: "litm" },
+  "eem-bolota": { label: "Bolota de carvalho", ext: "png", theme: "eem" },
+  "eem-cogumelo": { label: "Cogumelo de casinha", ext: "png", theme: "eem" },
+  "eem-folha": { label: "Folha de mapa", ext: "png", theme: "eem" },
+  "eem-pena": { label: "Pena de passarinho", ext: "png", theme: "eem" }
 };
 export const ROLES = ["Contratante", "Informante", "Aliado", "Suspeito", "Alvo", "Adversário"];
 
@@ -152,4 +159,15 @@ export async function syncPins(entry, q) {
     }
     if (upd.length) await scene.updateEmbeddedDocuments("Note", upd);
   }
+}
+
+/** <option>s agrupadas por sistema (optgroup), para os menus Sistema > Tema. */
+export function groupedOptions(items, current, groupOf) {
+  const groups = {};
+  for (const [k, v] of Object.entries(items)) (groups[groupOf(k, v) ?? "generico"] ??= []).push([k, v]);
+  return Object.entries(groups).map(([g, list]) => `<optgroup label="${THEMES[g]?.label ?? g}">${
+    list.map(([k, v]) => `<option value="${k}" ${k === current ? "selected" : ""}>${v.label}</option>`).join("")}</optgroup>`).join("");
+}
+export function supportTheme(key) {
+  return Object.keys(THEMES).find(t => THEMES[t].supports.includes(key));
 }
