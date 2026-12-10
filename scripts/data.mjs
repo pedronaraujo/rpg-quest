@@ -59,9 +59,9 @@ export const SUPPORTS = {
   "litm-pergaminho": { label: "Pergaminho de folclore", spread: false, img: true, closed: true },
   "litm-tabua": { label: "Tábua entalhada", spread: false, img: true },
   "litm-carta": { label: "Carta", spread: false, img: true, closed: true },
-  "eem-livro": { label: "Livro ilustrado", spread: true },
-  "eem-diario": { label: "Diário de explorador", spread: true },
-  "eem-carta": { label: "Carta dobrada", spread: false }
+  "eem-livro": { label: "Livro ilustrado", spread: true, img: true, closed: true },
+  "eem-diario": { label: "Diário de explorador", spread: true, img: true, closed: true },
+  "eem-carta": { label: "Carta de folha", spread: false, img: true, closed: true }
 };
 export const FONTS = {
   "Signika": "Padrão do Foundry",

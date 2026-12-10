@@ -320,3 +320,18 @@
 .rq-support-litm-carta .rq-closed-title { left: 46%; top: 30%; width: 62%; font-size: 1.9em; color: #2d2416; text-shadow: none; }
 .rq-support-litm-carta .rq-closed-emblem { left: 84%; top: 67%; width: 8%; filter: brightness(.2) sepia(1) saturate(3) hue-rotate(60deg); opacity: .55; }
 .rq-support-litm-caderno .rq-area > .rq-page:first-child { padding-right: 14%; }
+
+/* ---------- Suportes com arte — Land of Eem ---------- */
+.rq-support-eem-livro .rq-pages { --rq-art: url("../assets/supports/eem-livro.webp"); aspect-ratio: 1600 / 1188; --rq-r: 1.3468; --rq-inset: 11% 9.5% 23% 9.5%; column-gap: 13%; }
+.rq-support-eem-diario .rq-pages { --rq-art: url("../assets/supports/eem-diario.webp"); aspect-ratio: 1600 / 1141; --rq-r: 1.4023; --rq-inset: 6% 9% 12% 7%; column-gap: 9%; }
+.rq-support-eem-diario .rq-area > .rq-page:last-child { padding-bottom: 30%; padding-left: 14%; }
+.rq-support-eem-carta .rq-pages { --rq-art: url("../assets/supports/eem-carta.webp"); aspect-ratio: 1600 / 969; --rq-r: 1.6512; --rq-inset: 20% 23% 20% 27%; }
+.rq-support-eem-livro .rq-cover-closed { --rq-closed-art: url("../assets/supports/eem-livro-fechado.webp"); --rq-closed-ratio: 1000 / 1547; --rq-cr: 0.6464; }
+.rq-support-eem-livro .rq-closed-title { left: 52%; top: 36%; width: 34%; font-size: 1.8em; color: #3d4f2a; text-shadow: none; }
+.rq-support-eem-livro .rq-closed-emblem { left: 52%; top: 55%; width: 16%; filter: brightness(.3) sepia(1) saturate(2) hue-rotate(40deg); opacity: .8; }
+.rq-support-eem-diario .rq-cover-closed { --rq-closed-art: url("../assets/supports/eem-diario-fechado.webp"); --rq-closed-ratio: 1000 / 1382; --rq-cr: 0.7236; }
+.rq-support-eem-diario .rq-closed-title { left: 55%; top: 25%; width: 60%; font-size: 1.9em; color: #f1e2bd; text-shadow: 0 1px 0 #3a2410, 0 2px 4px #000; }
+.rq-support-eem-diario .rq-closed-emblem { left: 55%; top: 72%; width: 16%; filter: sepia(.6) drop-shadow(0 2px 2px #000); }
+.rq-support-eem-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/eem-carta-fechado.webp"); --rq-closed-ratio: 1000 / 757; --rq-cr: 1.321; }
+.rq-support-eem-carta .rq-closed-title { left: 36%; top: 30%; width: 34%; font-size: 1.5em; color: #3d3218; text-shadow: none; transform: translate(-50%, -50%) rotate(-14deg); }
+.rq-support-eem-carta .rq-closed-emblem { left: 66%; top: 70%; width: 8%; filter: brightness(.3) sepia(1) saturate(2); opacity: .7; transform: translate(-50%, -50%) rotate(-14deg); }
