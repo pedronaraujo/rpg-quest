@@ -1,5 +1,7 @@
 # RPG Quest — Especificação do módulo (v0.1)
 
+> ⚠️ **Regra de produção:** todo ícone, imagem de livro/suporte, textura, moldura e animação precisa ser **aprovado pelo Pedro antes de ser produzido**. Propor primeiro (descrição ou esboço), aprovar, só então produzir.
+
 Módulo para Foundry VTT que marca no mapa da campanha onde estão as missões, o que os jogadores sabem sobre elas e como elas avançam.
 
 **Sistemas:** Daggerheart, City of Mist, Legend in the Mist, Land of Eem. O núcleo funciona em qualquer sistema e cada um desses ganha um tema próprio.
