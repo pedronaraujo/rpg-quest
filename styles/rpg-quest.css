@@ -112,11 +112,7 @@
 .rq-support-cityofmist-celular .rq-page { background: #101418; color: #e6edf3; border: 12px solid #222; border-radius: 34px; max-width: 420px; margin: 0 auto; }
 .rq-support-cityofmist-computador .rq-page { background: #0e1a12; color: #9ef0b0; font-family: monospace; border: 14px solid #2b2b2b; }
 .rq-support-cityofmist-celular .rq-input, .rq-support-cityofmist-computador .rq-input { color: inherit; }
-.rq-support-litm-carta .rq-page { max-width: 560px; margin: 0 auto; transform: rotate(-.6deg); }
-.rq-support-litm-pergaminho .rq-page { border-top: 18px solid #c9a66b; border-bottom: 18px solid #c9a66b; }
 .rq-support-cityofmist-quadro .rq-page { background: #8a6a45; }
-.rq-support-litm-tabua .rq-page { background: #8b6b46; color: #f3e6cc; }
-.rq-support-litm-cartaz .rq-page { border: 6px double var(--rq-edge); }
 
 /* Painel */
 .rq-panel .window-content { padding: 6px; }
@@ -308,3 +304,19 @@
 .rq-pages.rq-art { flex: none; height: auto !important; max-width: none; width: min(100cqw, 100cqh * var(--rq-r, 1)); margin: auto; }
 .rq-book.rq-closed { container-type: size; height: 100%; }
 .rq-cover-closed { height: auto; width: min(100cqw, 100cqh * var(--rq-cr, .75)); }
+
+/* ---------- Suportes com arte — Legend in the Mist ---------- */
+.rq-support-litm-caderno .rq-pages { --rq-art: url("../assets/supports/litm-caderno.webp"); aspect-ratio: 1600 / 1070; --rq-r: 1.4953; --rq-inset: 8% 9% 8% 9%; column-gap: 8%; }
+.rq-support-litm-pergaminho .rq-pages { --rq-art: url("../assets/supports/litm-pergaminho.webp"); aspect-ratio: 1000 / 1406; --rq-r: 0.7112; --rq-inset: 23% 19% 9% 19%; }
+.rq-support-litm-tabua .rq-pages { --rq-art: url("../assets/supports/litm-tabua.webp"); aspect-ratio: 1000 / 1305; --rq-r: 0.7663; --rq-inset: 46% 22% 16% 21%; }
+.rq-support-litm-carta .rq-pages { --rq-art: url("../assets/supports/litm-carta.webp"); aspect-ratio: 1000 / 1400; --rq-r: 0.7143; --rq-inset: 8% 11% 14% 10%; }
+.rq-support-litm-caderno .rq-cover-closed { --rq-closed-art: url("../assets/supports/litm-caderno-fechado.webp"); --rq-closed-ratio: 1000 / 1211; --rq-cr: 0.8258; }
+.rq-support-litm-caderno .rq-closed-title { left: 46%; top: 30%; width: 56%; font-size: 1.9em; color: #e8d3a6; text-shadow: 0 1px 0 #2a170b, 0 2px 4px #000; }
+.rq-support-litm-caderno .rq-closed-emblem { left: 46%; top: 70%; width: 18%; filter: sepia(1) saturate(1.4) brightness(.85) drop-shadow(0 2px 2px #000); }
+.rq-support-litm-pergaminho .rq-cover-closed { --rq-closed-art: url("../assets/supports/litm-pergaminho-fechado.webp"); --rq-closed-ratio: 1000 / 604; --rq-cr: 1.6556; }
+.rq-support-litm-pergaminho .rq-closed-title { left: 47.5%; top: 87%; width: 15%; font-size: 1.15em; line-height: 1.05; color: #3b2612; text-shadow: 0 1px 0 rgba(255,240,210,.5); }
+.rq-support-litm-pergaminho .rq-closed-emblem { left: 47.5%; top: 72%; width: 6%; filter: brightness(.25) sepia(1) saturate(2); opacity: .8; }
+.rq-support-litm-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/litm-carta-fechado.webp"); --rq-closed-ratio: 1000 / 655; --rq-cr: 1.5267; }
+.rq-support-litm-carta .rq-closed-title { left: 46%; top: 30%; width: 62%; font-size: 1.9em; color: #2d2416; text-shadow: none; }
+.rq-support-litm-carta .rq-closed-emblem { left: 84%; top: 67%; width: 8%; filter: brightness(.2) sepia(1) saturate(3) hue-rotate(60deg); opacity: .55; }
+.rq-support-litm-caderno .rq-area > .rq-page:first-child { padding-right: 14%; }
