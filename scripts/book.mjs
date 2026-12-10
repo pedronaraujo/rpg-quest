@@ -64,12 +64,13 @@ export class QuestBook extends ApplicationV2 {
       <button type="button" class="rq-cover-closed" data-rq="open-book" title="Abrir">
         <img class="rq-closed-emblem" src="modules/${MOD}/assets/emblems/${q.emblem}.svg" alt="">
         <span class="rq-closed-title">${e(q.title)}</span>
+        ${sup.screen ? `<span class="rq-lock"></span><span class="rq-lock-hint">toque para desbloquear</span>` : ""}
       </button>
     </div>`;
     return `
     <div class="rq-book rq-theme-${q.theme} rq-support-${q.support} ${sup.spread ? "rq-spread" : "rq-single"} ${editable ? "rq-editing" : "rq-viewing"} ${sup.closed ? "rq-opening" : ""}" style="${fontVars}">
       ${this.floatControls(true)}
-      <div class="rq-pages ${sup.img ? "rq-art" : ""}">${shown.map(p => `<section class="rq-page" data-page="${p}">${this.renderPage(p, q)}</section>`).join("")}</div>
+      <div class="rq-pages ${sup.img ? "rq-art" : ""}"><div class="rq-area">${shown.map(p => `<section class="rq-page" data-page="${p}">${this.renderPage(p, q)}</section>`).join("")}</div></div>
       ${this.page > 0 ? `<button type="button" class="rq-arrow rq-arrow-prev" data-rq="prev" title="Página anterior">‹</button>` : ""}
       ${this.page + per < pages.length ? `<button type="button" class="rq-arrow rq-arrow-next" data-rq="next" title="Próxima página">›</button>` : ""}
       <div class="rq-edge rq-edge-prev" data-rq="${this.page > 0 ? "prev" : "noop"}"></div>

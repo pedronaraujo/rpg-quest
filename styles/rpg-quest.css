@@ -204,10 +204,10 @@
 /* ---------- Suportes com arte aprovada (Daggerheart) ---------- */
 .rq-pages.rq-art { flex: 0 1 auto; height: 100%; max-width: 100%; margin: 0 auto; background: var(--rq-art) center / 100% 100% no-repeat; gap: 0; }
 .rq-pages.rq-art .rq-page { background: transparent; box-shadow: none !important; border: none; border-radius: 0; padding: 0 4%; transform: none; max-width: none; }
-.rq-support-daggerheart-livro .rq-pages { --rq-art: url("../assets/supports/daggerheart-livro.webp"); aspect-ratio: 1600 / 1076; padding: 4% 13% 13% 9%; column-gap: 8%; }
-.rq-support-daggerheart-pergaminho .rq-pages { --rq-art: url("../assets/supports/daggerheart-pergaminho.webp"); aspect-ratio: 1000 / 1332; padding: 17% 16% 21% 13%; }
-.rq-support-daggerheart-cartaz .rq-pages { --rq-art: url("../assets/supports/daggerheart-cartaz.webp"); aspect-ratio: 1000 / 1375; padding: 16% 15% 17% 12%; }
-.rq-support-daggerheart-carta .rq-pages { --rq-art: url("../assets/supports/daggerheart-carta.webp"); aspect-ratio: 1000 / 1315; padding: 13% 18% 17% 13%; }
+.rq-support-daggerheart-livro .rq-pages { --rq-art: url("../assets/supports/daggerheart-livro.webp"); aspect-ratio: 1600 / 1076; --rq-r: 1.4870; --rq-inset: 6% 13% 19% 9%; column-gap: 8%; }
+.rq-support-daggerheart-pergaminho .rq-pages { --rq-art: url("../assets/supports/daggerheart-pergaminho.webp"); aspect-ratio: 1000 / 1332; --rq-r: 0.7508; --rq-inset: 12.8% 16% 15.8% 13%; }
+.rq-support-daggerheart-cartaz .rq-pages { --rq-art: url("../assets/supports/daggerheart-cartaz.webp"); aspect-ratio: 1000 / 1375; --rq-r: 0.7273; --rq-inset: 11.6% 15% 12.4% 12%; }
+.rq-support-daggerheart-carta .rq-pages { --rq-art: url("../assets/supports/daggerheart-carta.webp"); aspect-ratio: 1000 / 1315; --rq-r: 0.7605; --rq-inset: 9.9% 18% 12.9% 13%; }
 .rq-book:has(.rq-art) { background: transparent; }
 
 /* ---------- Capa fechada ---------- */
@@ -221,9 +221,9 @@
 .rq-book.rq-opening .rq-pages { animation: rq-open-in .45s ease-out; }
 @keyframes rq-open-in { from { transform: scaleX(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 .rq-support-daggerheart-livro .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-livro-fechado.webp"); }
-.rq-support-daggerheart-pergaminho .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-pergaminho-fechado.webp"); --rq-closed-ratio: 3 / 2; }
+.rq-support-daggerheart-pergaminho .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-pergaminho-fechado.webp"); --rq-closed-ratio: 3 / 2; --rq-cr: 1.5000; }
 .rq-support-daggerheart-pergaminho .rq-closed-title { color: var(--rq-ink); text-shadow: none; font-size: 1.5em; }
-.rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-carta-fechado.webp"); --rq-closed-ratio: 3 / 2; }
+.rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-art: url("../assets/supports/daggerheart-carta-fechado.webp"); --rq-closed-ratio: 3 / 2; --rq-cr: 1.5000; }
 .rq-support-daggerheart-carta .rq-closed-title { color: var(--rq-ink); text-shadow: none; font-size: 1.6em; }
 
 /* ---------- Controles flutuantes ---------- */
@@ -246,30 +246,65 @@
 /* ---------- Capas fechadas: posições do título e do emblema ---------- */
 .rq-cover-closed { position: relative; display: block; }
 .rq-cover-closed .rq-closed-title, .rq-cover-closed .rq-closed-emblem { position: absolute; transform: translate(-50%, -50%); }
-.rq-support-daggerheart-livro .rq-cover-closed { --rq-closed-ratio: 1000 / 1421; }
+.rq-support-daggerheart-livro .rq-cover-closed { --rq-closed-ratio: 1000 / 1421; --rq-cr: 0.7037; }
 .rq-support-daggerheart-livro .rq-closed-title { left: 51%; top: 28.3%; width: 44%; font-size: 1.9em; color: #e9c46a; text-shadow: 0 1px 0 #3b1d0b, 0 2px 4px #000; }
 .rq-support-daggerheart-livro .rq-closed-emblem { left: 51%; top: 58%; width: 22%; filter: sepia(1) saturate(1.8) hue-rotate(-12deg) brightness(.82) drop-shadow(0 1px 0 #3b1d0b) drop-shadow(0 2px 3px #000); }
-.rq-support-daggerheart-pergaminho .rq-cover-closed { --rq-closed-ratio: 1400 / 450; }
+.rq-support-daggerheart-pergaminho .rq-cover-closed { --rq-closed-ratio: 1400 / 450; --rq-cr: 3.1111; }
 .rq-support-daggerheart-pergaminho .rq-closed-title { left: 67%; top: 74%; width: 22%; font-size: 1.15em; transform: translate(-50%, -50%) rotate(8deg); }
 .rq-support-daggerheart-pergaminho .rq-closed-emblem { left: 50.7%; top: 30%; width: 4.6%; filter: brightness(.25) sepia(1) saturate(3) hue-rotate(-30deg); opacity: .8; }
-.rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-ratio: 1400 / 995; }
+.rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-ratio: 1400 / 995; --rq-cr: 1.4070; }
 .rq-support-daggerheart-carta .rq-closed-title { left: 50%; top: 24%; width: 60%; font-size: 1.9em; }
 .rq-support-daggerheart-carta .rq-closed-emblem { left: 50%; top: 52.9%; width: 9%; filter: brightness(.3) sepia(1) saturate(3) hue-rotate(-30deg); opacity: .75; }
 
 /* ---------- Suportes com arte — City of Mist ---------- */
-.rq-support-cityofmist-caderno .rq-pages { --rq-art: url("../assets/supports/cityofmist-caderno.webp"); aspect-ratio: 1600 / 1009; padding: 5% 8% 6% 11%; column-gap: 14%; }
-.rq-support-cityofmist-pasta .rq-pages { --rq-art: url("../assets/supports/cityofmist-pasta.webp"); aspect-ratio: 1600 / 1149; padding: 8% 7% 8% 5%; column-gap: 10%; }
+.rq-support-cityofmist-caderno .rq-pages { --rq-art: url("../assets/supports/cityofmist-caderno.webp"); aspect-ratio: 1600 / 1009; --rq-r: 1.5857; --rq-inset: 7.9% 8% 9.5% 11%; column-gap: 14%; }
+.rq-support-cityofmist-pasta .rq-pages { --rq-art: url("../assets/supports/cityofmist-pasta.webp"); aspect-ratio: 1600 / 1149; --rq-r: 1.3925; --rq-inset: 11.1% 7% 11.1% 5%; column-gap: 10%; }
 .rq-support-cityofmist-pasta .rq-pages .rq-page:last-child { padding-top: 34%; }
-.rq-support-cityofmist-quadro .rq-pages { --rq-art: url("../assets/supports/cityofmist-quadro.webp"); aspect-ratio: 1600 / 1201; padding: 14% 31.5% 13% 31.5%; }
-.rq-support-cityofmist-celular .rq-pages { --rq-art: url("../assets/supports/cityofmist-celular.webp"); aspect-ratio: 1000 / 1694; padding: 20% 18% 14% 18.6%; }
-.rq-support-cityofmist-computador .rq-pages { --rq-art: url("../assets/supports/cityofmist-computador.webp"); aspect-ratio: 1000 / 739; padding: 15.4% 23% 19.3% 24%; }
+.rq-support-cityofmist-quadro .rq-pages { --rq-art: url("../assets/supports/cityofmist-quadro.webp"); aspect-ratio: 1600 / 1201; --rq-r: 1.3322; --rq-inset: 19% 34.5% 17% 32.5%; }
+.rq-support-cityofmist-celular .rq-pages { --rq-art: url("../assets/supports/cityofmist-celular.webp"); aspect-ratio: 1000 / 1694; --rq-r: 0.5903; --rq-inset: 11.8% 18% 8.3% 18.6%; }
+.rq-support-cityofmist-computador .rq-pages { --rq-art: url("../assets/supports/cityofmist-computador.webp"); aspect-ratio: 1000 / 739; --rq-r: 1.3532; --rq-inset: 20.8% 23% 26.1% 24%; }
 .rq-support-cityofmist-celular .rq-pages.rq-art .rq-page, .rq-support-cityofmist-computador .rq-pages.rq-art .rq-page { color: #d9efe2; --rq-ink: #d9efe2; --rq-edge: #6fae8a; }
 .rq-support-cityofmist-computador .rq-pages.rq-art .rq-page { text-shadow: 0 0 6px rgba(120,255,170,.35); }
 .rq-support-cityofmist-celular .rq-note, .rq-support-cityofmist-computador .rq-note { color: #f2e6b8; }
 .rq-support-cityofmist-celular .rq-page-head h2, .rq-support-cityofmist-computador .rq-page-head h2 { color: inherit; }
-.rq-support-cityofmist-caderno .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-caderno-fechado.webp"); --rq-closed-ratio: 1000 / 1055; }
+.rq-support-cityofmist-caderno .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-caderno-fechado.webp"); --rq-closed-ratio: 1000 / 1055; --rq-cr: 0.9479; }
 .rq-support-cityofmist-caderno .rq-closed-title { left: 47%; top: 38%; width: 52%; font-size: 1.9em; color: #efe2c2; text-shadow: 0 2px 3px #000; }
 .rq-support-cityofmist-caderno .rq-closed-emblem { left: 47%; top: 60%; width: 18%; filter: brightness(1.1) drop-shadow(0 2px 2px #000); }
-.rq-support-cityofmist-pasta .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-pasta-fechado.webp"); --rq-closed-ratio: 1000 / 1353; }
+.rq-support-cityofmist-pasta .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-pasta-fechado.webp"); --rq-closed-ratio: 1000 / 1353; --rq-cr: 0.7391; }
 .rq-support-cityofmist-pasta .rq-closed-title { left: 48%; top: 38%; width: 64%; font-size: 2em; color: #2a2016; }
 .rq-support-cityofmist-pasta .rq-closed-emblem { left: 48%; top: 60%; width: 20%; filter: brightness(.2) sepia(1) saturate(4) hue-rotate(-35deg); opacity: .75; }
+
+/* Telas bloqueadas (feitas em código sobre a tela vazia) */
+.rq-support-cityofmist-celular .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-celular.webp"); --rq-closed-ratio: 1000 / 1694; --rq-cr: 0.5903; }
+.rq-support-cityofmist-computador .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-computador.webp"); --rq-closed-ratio: 1000 / 739; --rq-cr: 1.3532; }
+.rq-cover-closed .rq-lock { position: absolute; transform: translate(-50%, -50%); width: 7%; aspect-ratio: 1; background: #cfe9dc; opacity: .85;
+  -webkit-mask: url("../assets/ui/cadeado.svg") center / contain no-repeat; mask: url("../assets/ui/cadeado.svg") center / contain no-repeat; }
+.rq-cover-closed .rq-lock-hint { position: absolute; transform: translate(-50%, -50%); font-family: var(--rq-font-body); font-size: .8em; color: #cfe9dc; opacity: .6; letter-spacing: .05em; animation: rq-pulse 2.4s infinite; }
+@keyframes rq-pulse { 50% { opacity: .2; } }
+.rq-support-cityofmist-celular .rq-cover-closed::before, .rq-support-cityofmist-computador .rq-cover-closed::before { content: ""; position: absolute; border-radius: 4%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(140,220,180,.18), transparent 70%); }
+.rq-support-cityofmist-celular .rq-cover-closed::before { inset: 10% 15% 7% 15.6%; }
+.rq-support-cityofmist-computador .rq-cover-closed::before { inset: 17% 23% 22% 24%; background: radial-gradient(ellipse at 50% 45%, rgba(140,255,180,.2), transparent 70%), repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px); }
+.rq-support-cityofmist-celular .rq-lock { left: 50%; top: 24%; width: 12%; }
+.rq-support-cityofmist-celular .rq-closed-title { left: 50%; top: 40%; width: 60%; font-size: 1.6em; color: #e6f3ec; text-shadow: 0 0 8px rgba(120,255,180,.35); }
+.rq-support-cityofmist-celular .rq-closed-emblem { left: 50%; top: 56%; width: 22%; filter: drop-shadow(0 0 6px rgba(120,255,180,.5)); }
+.rq-support-cityofmist-celular .rq-lock-hint { left: 50%; top: 84%; }
+.rq-support-cityofmist-computador .rq-lock { left: 47%; top: 30%; width: 6%; }
+.rq-support-cityofmist-computador .rq-closed-title { left: 47%; top: 44%; width: 48%; font-size: 1.6em; color: #bff5cf; text-shadow: 0 0 8px rgba(120,255,170,.5); }
+.rq-support-cityofmist-computador .rq-closed-emblem { left: 47%; top: 60%; width: 10%; filter: drop-shadow(0 0 6px rgba(120,255,170,.6)) hue-rotate(60deg); }
+.rq-support-cityofmist-computador .rq-lock-hint { left: 47%; top: 73%; color: #bff5cf; }
+.rq-pages.rq-art .rq-page { min-width: 0; overflow-x: hidden; overflow-wrap: anywhere; }
+.rq-pages.rq-art { grid-template-columns: minmax(0, 1fr); }
+.rq-spread .rq-pages.rq-art { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+/* A área de conteúdo é posicionada em % da própria imagem (não da janela) */
+.rq-pages.rq-art { position: relative; padding: 0 !important; display: block; }
+.rq-pages.rq-art > .rq-area { position: absolute; inset: var(--rq-inset, 8%); display: grid; grid-template-columns: minmax(0, 1fr); column-gap: inherit; }
+.rq-spread .rq-pages.rq-art > .rq-area { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.rq-pages:not(.rq-art) > .rq-area { display: contents; }
+
+/* Mantém a proporção da arte em qualquer tamanho de janela (como object-fit: contain) */
+.rq-book:has(.rq-art) { container-type: size; display: flex; align-items: center; justify-content: center; height: 100%; }
+.rq-pages.rq-art { flex: none; height: auto !important; max-width: none; width: min(100cqw, 100cqh * var(--rq-r, 1)); margin: auto; }
+.rq-book.rq-closed { container-type: size; height: 100%; }
+.rq-cover-closed { height: auto; width: min(100cqw, 100cqh * var(--rq-cr, .75)); }

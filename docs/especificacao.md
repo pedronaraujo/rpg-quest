@@ -87,7 +87,7 @@ O mestre **não escolhe o formato**. Ele cria a quest e vai montando a estrutura
   - **Land of Eem:** livro ilustrado, diário de explorador, carta dobrada.
 - Cada suporte define se usa duas páginas lado a lado ou uma página só.
 - ✅ **Arte aprovada — Daggerheart (10/12/2026):** livro aberto, pergaminho enrolado, cartaz de missões e carta, pintados à mão, mood estrada gasta. 
-- ✅ **Arte aprovada — City of Mist (10/12/2026):** caderno de detetive, pasta de arquivo, quadro de pistas, celular e computador (texto claro na tela), mood pulp de banca; capas fechadas de caderno e pasta. Telas bloqueadas pendentes. Os demais suportes ainda usam visual provisório.
+- ✅ **Arte aprovada — City of Mist (10/12/2026):** caderno de detetive, pasta de arquivo, quadro de pistas, celular e computador (texto claro na tela), mood pulp de banca; capas fechadas de caderno e pasta. Telas bloqueadas feitas em código (brilho, cadeado, título, emblema e "toque para desbloquear") sobre as telas vazias. Os demais suportes ainda usam visual provisório.
 - **Páginas com animação de folhear.** Estrutura padrão: Capa (título, emblema, status, descrição, relógio/contador) → NPCs-chave → Dicas do mestre → Anotações dos jogadores.
 - O mestre pode **reordenar e criar páginas**, escolher o que entra em cada uma e colocar imagens.
 - O mestre também pode trocar a textura e a moldura.
