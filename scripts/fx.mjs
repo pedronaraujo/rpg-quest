@@ -22,6 +22,8 @@ function soundFor(q, kind, v) {
   return `modules/${MOD}/assets/sounds/${name}.ogg`;
 }
 
+const fxImg = (n) => `modules/${MOD}/assets/fx/${n}.webp`;
+
 export function playFx({ entryId, kind, local = false, questData = null }) {
   const q = questData ?? getQuest(game.journal.get(entryId));
   if (!q) return;
@@ -37,12 +39,12 @@ export function playFx({ entryId, kind, local = false, questData = null }) {
       ${art ? "" : `<img class="rq-fx-emblem" src="${emblem}" alt=""><div class="rq-fx-title">${e(q.title)}</div>`}</div>`;
   const extras = {
     fogo: `<div class="rq-char"></div><div class="rq-burn-edge"></div><div class="rq-embers"></div><div class="rq-smoke"></div>`,
-    punhal: `<svg class="rq-dagger" viewBox="0 0 40 160"><path d="M20 0l8 100H12z" fill="#cfd3d6" stroke="#333" stroke-width="2"/><rect x="2" y="100" width="36" height="8" rx="3" fill="#6b4a22"/><rect x="15" y="108" width="10" height="38" rx="3" fill="#3b2612"/><circle cx="20" cy="152" r="7" fill="#6b4a22"/></svg>`,
-    selo: `<div class="rq-ring"></div><div class="rq-seal"><img src="${emblem}" alt=""></div>`,
+    punhal: `<img class="rq-dagger" src="${fxImg(q.theme === "cityofmist" || q.support.startsWith("cityofmist") ? "faca" : "punhal")}" alt="">`,
+    selo: `<div class="rq-ring"></div><div class="rq-seal" style="background-image:url('${fxImg("selo")}')"><img src="${emblem}" alt=""></div>`,
     carimbo: `<div class="rq-stamp">CASO ENCERRADO</div>`,
     iluminada: `<div class="rq-sparks"></div>`,
-    estandarte: `<div class="rq-banner"><img src="${emblem}" alt=""></div>`,
-    tela: `<div class="rq-crack"></div>`,
+    estandarte: `<div class="rq-banner" style="background-image:url('${fxImg("estandarte")}')"><img src="${emblem}" alt=""></div>`,
+    tela: q.support === "cityofmist-celular" ? `<div class="rq-fx-paper rq-has-art rq-broken" style="background-image:url('${fxImg("celular-quebrado")}')"></div>` : `<div class="rq-crack"></div>`,
     notificacao: `<div class="rq-notif"><img src="${emblem}" alt=""><span>Caso encerrado</span></div>`
   };
   const root = document.createElement("div");
