@@ -1,0 +1,122 @@
+# RPG Quest — Especificação do módulo (v0.1)
+
+Módulo para Foundry VTT que marca no mapa da campanha onde estão as missões, o que os jogadores sabem sobre elas e como elas avançam.
+
+**Sistemas:** Daggerheart, City of Mist, Legend in the Mist, Land of Eem. O núcleo funciona em qualquer sistema e cada um desses ganha um tema próprio.
+
+---
+
+## 1. Pins no mapa
+
+- Cada quest (ou cada etapa ou área de uma quest) vira um **pin** posicionado na cena.
+- **Passar o mouse:** abre um resumo com título, status, progresso e a última anotação visível.
+- **Clicar:** abre o livro da quest (seção 6).
+- **Emblema da quest:** é a forma principal de identificar a quest. Cada quest recebe um símbolo com silhueta bem distinta (espada, chave, lua, coroa, olho…). O emblema aparece no canto do pin, no painel lateral e na capa do livro. Não depende de cor, o que é importante para jogadores daltônicos.
+- **Destaque ao passar o mouse:** os outros pins da mesma quest acendem e uma linha suave os liga por um instante; os pins das demais quests ficam apagados.
+- **Indicador de revelação (só o mestre vê):** mostra se o pin está oculto, revelado para alguns ou revelado para todos.
+
+## 2. Status e ícones
+
+
+- Quatro status: **Disponível**, **Em andamento**, **Concluída**, **Falhou**.
+- **Só o mestre muda o status.** Quando o status muda, o ícone troca na hora para todos.
+- Os status se distinguem pela **forma** do ícone, não só pela cor (exclamação, check, X quebrado).
+- Os ícones de cada status podem ser substituídos por imagens enviadas pelo mestre.
+- **Temas de ícones prontos:** genérico (exclamação dourada), Daggerheart, City of Mist, Legend in the Mist e Land of Eem.
+- **Cada sistema tem mais de um conjunto de ícones** (ex.: 2 a 3 variações por sistema). O mestre escolhe o conjunto padrão do mundo e pode trocar em cada quest.
+  - ⚠️ **Os ícones não serão gerados agora.** Cada conjunto será proposto depois, e o mestre aprova um por um.
+
+## 3. Formato da quest (reconhecido automaticamente)
+
+O mestre **não escolhe o formato**. Ele cria a quest e vai montando a estrutura, e o módulo reconhece o formato sozinho:
+
+- A quest é uma **sequência de etapas**. Cada etapa tem um ou mais **objetivos**, e cada objetivo tem seu pin no mapa.
+- **Uma etapa com um objetivo** → quest **simples** (sucesso ou falha).
+- **Botão "+ Etapa"** → a quest vira **em etapas**. Só a etapa atual fica ativa; a próxima é revelada quando a anterior é concluída, e o pin se desloca, com animação, até o ponto dela.
+- **Botão "+ Objetivo" dentro de uma etapa** → a etapa ganha um **contador** (ex.: proteger 5 áreas = 5 objetivos). Cada objetivo tem um pin próprio, e todos ficam visíveis ao mesmo tempo; o contador (ex.: 2/5) aparece nos pins e no livro.
+- Os dois se combinam: por exemplo, a etapa 1 é proteger 5 áreas e a etapa 2 é enfrentar o líder.
+
+## 4. Relógio de tempo
+
+- Opcional em qualquer quest. O mestre define o número de segmentos.
+- **Só o mestre avança** o relógio, que aparece no pin e no livro.
+- Quando o relógio enche, **abre uma janela só para o mestre** perguntando se a quest falhou. Opções: **Confirmar falha** (troca o ícone e roda a animação de falha), **Manter a quest** (o relógio fica cheio e a quest continua) ou **Adicionar tempo** (aumenta os segmentos do relógio).
+- Não tem ligação com o Medo do Daggerheart: é um relógio próprio do módulo.
+
+## 5. Revelação e privacidade
+
+- **O mestre controla tudo** com o "olho" de revelação, que pode ser aplicado a:
+  - a quest inteira;
+  - cada NPC dentro da quest;
+  - a descrição;
+  - cada dica ou informação que o mestre escrever;
+  - cada página do livro;
+  - cada objetivo de uma etapa (ex.: revelar só 3 das 5 áreas no começo).
+- O olho abre um menu com **uma caixinha por jogador** e um botão **"Revelar para todos"**.
+- Por isso, na mesma quest, cada jogador pode ver uma versão diferente, conforme o que o personagem dele sabe.
+- Uma quest pode **nascer oculta**: o mestre prepara o pin e revela quando quiser.
+
+## 6. NPCs-chave
+
+- O mestre arrasta para dentro da quest qualquer ator do Foundry: NPC, personagem ou adversário.
+- O NPC aparece com **foto, nome e etiqueta de função** na missão (contratante, informante, aliado, suspeito, alvo ou um texto livre).
+- Clicar no NPC abre a ficha ou só a imagem, conforme a permissão do ator.
+- Cada NPC tem seu próprio olho de revelação, por jogador ou para todos. Um vilão pode ficar oculto numa quest já revelada.
+
+## 7. Anotações dos jogadores
+
+- Os jogadores escrevem dicas, informações recebidas e o progresso da quest.
+- Cada anotação registra o autor e a data.
+- **Cadeado:** fechado, a anotação é particular e só o autor e o mestre veem; aberto, todos os jogadores veem. Não existe escolha jogador por jogador nas anotações.
+
+## 8. Layout: o livro da quest
+
+- A quest não abre numa janela comum. Ela abre como um **objeto do mundo do jogo**, com moldura, textura de página, tipografia e ornamentos do tema.
+- Referência: Heavy Lore (visual de página, folhear como livro, layout montado pelo mestre).
+- **Pelo menos três suportes por tema.** O mestre escolhe o padrão do mundo e pode mudar em cada quest:
+  - **Daggerheart:** livro de duas páginas, pergaminho enrolado, cartaz de quadro de missões, carta;
+  - **City of Mist:** pasta de arquivo policial (página única), caderno de detetive, quadro de pistas, celular, computador;
+  - **Legend in the Mist:** caderno de couro, pergaminho de folclore, tábua entalhada, carta;
+  - **Land of Eem:** livro ilustrado, diário de explorador, carta dobrada.
+- Cada suporte define se usa duas páginas lado a lado ou uma página só.
+- **Páginas com animação de folhear.** Estrutura padrão: Capa (título, emblema, status, descrição, relógio/contador) → NPCs-chave → Dicas do mestre → Anotações dos jogadores.
+- O mestre pode **reordenar e criar páginas**, escolher o que entra em cada uma e colocar imagens.
+- O mestre também pode trocar a textura e a moldura.
+- **Dois modos**, alternados por um botão discreto no canto:
+  - **Edição:** mostra os controles (olhos, cadeados, acessos, adicionar e reordenar).
+  - **Visualização:** sem controles, só a página, para imersão.
+- **Jogadores também têm o modo de edição, com controles limitados:** escrevem e editam as próprias anotações, usam o cadeado e reorganizam as páginas de anotação. Não veem os olhos de revelação, não sabem o que está oculto e não editam o conteúdo do mestre nem os NPCs.
+- ⚠️ **Ícones do topo das janelas** (fechar, menu, configurações etc.): em módulos anteriores apareceram como quadradinhos vazios. Neste módulo, **todas as janelas usam ícones próprios em SVG, embutidos no módulo e no estilo do tema**, sem depender da fonte de ícones do Foundry. Isso deve ser conferido ao vivo no Foundry v14 antes de cada entrega.
+- ⚠️ Na hora de criar o layout, usar a **Taste Skill** (instalada pelo Claude Code; deve aparecer numa conversa nova, ou o zip pode ser enviado).
+
+## 9. Animações de sucesso, falha e etapa
+
+- Aparecem na tela de **todos os jogadores**, com som e com uma **frase escolhida pelo mestre**.
+- Ao criar a quest, o mestre **escolhe a animação** de cada evento:
+  - **Falha:** o fogo consome o livro da quest e as cinzas sobem; ou um **punhal crava na quest**, prendendo-a; ou o suporte (carta, pergaminho ou livro) **vai se rasgando** em pedaços que caem.
+- As animações se adaptam a cada suporte (ex.: no celular, a tela racha e apaga na falha).
+  - **Sucesso:** selo de cera dourado com o emblema, página iluminada com faíscas de luz, ou estandarte com o emblema.
+  - **Etapa:** uma página vira sozinha e o pin voa até o próximo ponto.
+- **A frase do mestre nunca é escrita sobre o material.** Ela aparece num **overlay por cima de toda a tela**, legível e separado do conteúdo da quest, para não se confundir com o texto do suporte.
+- Cada tema pode ter variações. No City of Mist, por exemplo, a falha é a pasta queimando e o sucesso é o carimbo de "caso encerrado".
+- Cada quest guarda a animação, a frase e o som escolhidos.
+- **Botão "Pré-visualizar"** (só o mestre vê): roda a animação localmente para testar.
+
+## 10. Painel lateral
+
+- Lista as quests com emblema, status e progresso.
+- Filtra por status.
+- Clicar numa quest leva a câmera até o pin no mapa.
+- Os jogadores só veem o que foi revelado para eles.
+
+---
+
+## Pendências para decidir depois
+
+- Aprovar os conjuntos de ícones de cada tema.
+- Escolher as opções extras de animação de falha e os sons.
+- Definir a versão do sistema de cada tema.
+
+## Plataforma
+
+- **Foundry VTT v14** (versão usada pelo mestre). Interfaces em ApplicationV2.
