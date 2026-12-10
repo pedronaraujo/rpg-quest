@@ -36,26 +36,31 @@ export const PIN_SETS = {
 export const ROLES = ["Contratante", "Informante", "Aliado", "Suspeito", "Alvo", "Adversário"];
 
 export const THEMES = {
-  generico:  { label: "Genérico", supports: ["livro"] },
-  daggerheart: { label: "Daggerheart", supports: ["livro", "pergaminho", "cartaz", "carta"] },
-  cityofmist: { label: "City of Mist", supports: ["pasta", "caderno-detetive", "quadro-pistas", "celular", "computador"] },
-  litm: { label: "Legend in the Mist", supports: ["caderno-couro", "pergaminho", "tabua", "carta"] },
-  eem: { label: "Land of Eem", supports: ["livro-ilustrado", "diario", "carta"] }
+  generico:  { label: "Genérico", supports: ["generico-livro"] },
+  daggerheart: { label: "Daggerheart", supports: ["daggerheart-livro", "daggerheart-pergaminho", "daggerheart-cartaz", "daggerheart-carta"] },
+  cityofmist: { label: "City of Mist", supports: ["cityofmist-pasta", "cityofmist-caderno", "cityofmist-quadro", "cityofmist-celular", "cityofmist-computador"] },
+  litm: { label: "Legend in the Mist", supports: ["litm-caderno", "litm-pergaminho", "litm-tabua", "litm-carta"] },
+  eem: { label: "Land of Eem", supports: ["eem-livro", "eem-diario", "eem-carta"] }
 };
+// Suportes com arte aprovada têm "img"; os demais usam o visual provisório em CSS.
 export const SUPPORTS = {
-  "livro": { label: "Livro", spread: true },
-  "pergaminho": { label: "Pergaminho", spread: false },
-  "cartaz": { label: "Cartaz de missões", spread: false },
-  "carta": { label: "Carta", spread: false },
-  "pasta": { label: "Pasta de arquivo", spread: false },
-  "caderno-detetive": { label: "Caderno de detetive", spread: true },
-  "quadro-pistas": { label: "Quadro de pistas", spread: false },
-  "celular": { label: "Celular", spread: false },
-  "computador": { label: "Computador", spread: false },
-  "caderno-couro": { label: "Caderno de couro", spread: true },
-  "tabua": { label: "Tábua entalhada", spread: false },
-  "livro-ilustrado": { label: "Livro ilustrado", spread: true },
-  "diario": { label: "Diário de explorador", spread: true }
+  "generico-livro": { label: "Livro simples", spread: true },
+  "daggerheart-livro": { label: "Livro aberto", spread: true, img: true },
+  "daggerheart-pergaminho": { label: "Pergaminho enrolado", spread: false, img: true },
+  "daggerheart-cartaz": { label: "Cartaz de missões", spread: false, img: true },
+  "daggerheart-carta": { label: "Carta", spread: false, img: true },
+  "cityofmist-pasta": { label: "Pasta de arquivo", spread: false },
+  "cityofmist-caderno": { label: "Caderno de detetive", spread: true },
+  "cityofmist-quadro": { label: "Quadro de pistas", spread: false },
+  "cityofmist-celular": { label: "Celular", spread: false },
+  "cityofmist-computador": { label: "Computador", spread: false },
+  "litm-caderno": { label: "Caderno de couro", spread: true },
+  "litm-pergaminho": { label: "Pergaminho de folclore", spread: false },
+  "litm-tabua": { label: "Tábua entalhada", spread: false },
+  "litm-carta": { label: "Carta", spread: false },
+  "eem-livro": { label: "Livro ilustrado", spread: true },
+  "eem-diario": { label: "Diário de explorador", spread: true },
+  "eem-carta": { label: "Carta dobrada", spread: false }
 };
 export const FX = {
   falha: { fogo: "Fogo", punhal: "Punhal", rasgo: "Rasgo" },

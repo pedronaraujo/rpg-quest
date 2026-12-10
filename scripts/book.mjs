@@ -48,7 +48,7 @@ export class QuestBook extends ApplicationV2 {
   async _renderHTML() {
     const q = this.q;
     if (!q) return "<p>Quest não encontrada.</p>";
-    const sup = SUPPORTS[q.support] ?? SUPPORTS.livro;
+    const sup = SUPPORTS[q.support] ?? SUPPORTS["generico-livro"];
     const pages = this.visiblePages(q);
     const per = sup.spread ? 2 : 1;
     this.page = Math.min(this.page, Math.max(0, pages.length - per));
@@ -62,7 +62,7 @@ export class QuestBook extends ApplicationV2 {
           <span class="rq-ico rq-ico-${editable ? "ver" : "editar"}"></span></button>
         ${this.gm && editable ? `<button type="button" class="rq-icon-btn" data-rq="settings" title="Configurar quest"><span class="rq-ico rq-ico-config"></span></button>` : ""}
       </div>
-      <div class="rq-pages">${shown.map(p => `<section class="rq-page" data-page="${p}">${this.renderPage(p, q)}</section>`).join("")}</div>
+      <div class="rq-pages ${sup.img ? "rq-art" : ""}">${shown.map(p => `<section class="rq-page" data-page="${p}">${this.renderPage(p, q)}</section>`).join("")}</div>
       <nav class="rq-nav">
         <button type="button" data-rq="prev" ${this.page === 0 ? "disabled" : ""}>‹</button>
         <span>${pages.map((p, i) => `<button type="button" class="rq-dot ${i >= this.page && i < this.page + per ? "on" : ""}" data-rq="goto" data-i="${i}" title="${e(this.pageLabel(p, q))}"></button>`).join("")}</span>

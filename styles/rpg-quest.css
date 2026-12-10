@@ -96,16 +96,16 @@
 .rq-theme-eem { --rq-paper: #fbf3dd; --rq-ink: #33402a; --rq-accent: #d1783a; --rq-edge: #7c9a58; }
 .rq-theme-daggerheart { --rq-paper: #efe2c2; --rq-ink: #2b1d0e; --rq-accent: #b07d1c; --rq-edge: #6b4a22; }
 /* Suportes */
-.rq-support-pasta .rq-page { background: linear-gradient(#e6dcc0, #d8cba6); border-top: 26px solid #b79b62; border-radius: 4px 40px 4px 4px; }
-.rq-support-celular .rq-page { background: #101418; color: #e6edf3; border: 12px solid #222; border-radius: 34px; max-width: 420px; margin: 0 auto; }
-.rq-support-computador .rq-page { background: #0e1a12; color: #9ef0b0; font-family: monospace; border: 14px solid #2b2b2b; }
-.rq-support-celular .rq-input, .rq-support-computador .rq-input { color: inherit; }
-.rq-support-carta .rq-page { max-width: 560px; margin: 0 auto; transform: rotate(-.6deg); }
-.rq-support-pergaminho .rq-page { border-top: 18px solid #c9a66b; border-bottom: 18px solid #c9a66b; }
-.rq-support-quadro-pistas .rq-page { background: #8a6a45; }
-.rq-support-quadro-pistas .rq-page > * { background: #f4efe1; padding: 6px; }
-.rq-support-tabua .rq-page { background: #8b6b46; color: #f3e6cc; }
-.rq-support-cartaz .rq-page { border: 6px double var(--rq-edge); }
+.rq-support-cityofmist-pasta .rq-page { background: linear-gradient(#e6dcc0, #d8cba6); border-top: 26px solid #b79b62; border-radius: 4px 40px 4px 4px; }
+.rq-support-cityofmist-celular .rq-page { background: #101418; color: #e6edf3; border: 12px solid #222; border-radius: 34px; max-width: 420px; margin: 0 auto; }
+.rq-support-cityofmist-computador .rq-page { background: #0e1a12; color: #9ef0b0; font-family: monospace; border: 14px solid #2b2b2b; }
+.rq-support-cityofmist-celular .rq-input, .rq-support-cityofmist-computador .rq-input { color: inherit; }
+.rq-support-litm-carta .rq-page { max-width: 560px; margin: 0 auto; transform: rotate(-.6deg); }
+.rq-support-litm-pergaminho .rq-page { border-top: 18px solid #c9a66b; border-bottom: 18px solid #c9a66b; }
+.rq-support-cityofmist-quadro .rq-page { background: #8a6a45; }
+.rq-support-cityofmist-quadro .rq-page > * { background: #f4efe1; padding: 6px; }
+.rq-support-litm-tabua .rq-page { background: #8b6b46; color: #f3e6cc; }
+.rq-support-litm-cartaz .rq-page { border: 6px double var(--rq-edge); }
 
 /* Painel */
 .rq-panel .window-content { padding: 6px; }
@@ -172,7 +172,7 @@
 .rq-fx-etapa { background: rgba(0,0,0,.3); }
 .rq-fx-virar .rq-fx-paper { transform-origin: left center; animation: rq-turn 1.2s .3s; }
 /* Celular / computador */
-.rq-support-celular.rq-fx-falha .rq-fx-paper, .rq-support-computador.rq-fx-falha .rq-fx-paper { background: #101418; color: #e6edf3; animation: rq-crack 2s .8s forwards; }
+.rq-support-cityofmist-celular.rq-fx-falha .rq-fx-paper, .rq-support-cityofmist-computador.rq-fx-falha .rq-fx-paper { background: #101418; color: #e6edf3; animation: rq-crack 2s .8s forwards; }
 
 @keyframes rq-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rq-phrase { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -189,3 +189,12 @@
 @keyframes rq-drop { to { transform: translate(-50%, 0); } }
 @keyframes rq-turn { 50% { transform: perspective(900px) rotateY(-90deg); } }
 @keyframes rq-crack { 30% { filter: contrast(2); } 100% { filter: brightness(0); clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%, 40% 50%); } }
+
+/* ---------- Suportes com arte aprovada (Daggerheart) ---------- */
+.rq-pages.rq-art { flex: 0 1 auto; height: 100%; max-width: 100%; margin: 0 auto; background: var(--rq-art) center / 100% 100% no-repeat; gap: 0; }
+.rq-pages.rq-art .rq-page { background: transparent; box-shadow: none !important; border: none; border-radius: 0; padding: 0 4%; transform: none; max-width: none; }
+.rq-support-daggerheart-livro .rq-pages { --rq-art: url("../assets/supports/daggerheart-livro.webp"); aspect-ratio: 1600 / 1076; padding: 4% 13% 13% 9%; column-gap: 8%; }
+.rq-support-daggerheart-pergaminho .rq-pages { --rq-art: url("../assets/supports/daggerheart-pergaminho.webp"); aspect-ratio: 1000 / 1332; padding: 17% 16% 21% 13%; }
+.rq-support-daggerheart-cartaz .rq-pages { --rq-art: url("../assets/supports/daggerheart-cartaz.webp"); aspect-ratio: 1000 / 1375; padding: 16% 15% 17% 12%; }
+.rq-support-daggerheart-carta .rq-pages { --rq-art: url("../assets/supports/daggerheart-carta.webp"); aspect-ratio: 1000 / 1315; padding: 13% 18% 17% 13%; }
+.rq-book:has(.rq-art) { background: transparent; }

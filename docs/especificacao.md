@@ -86,6 +86,7 @@ O mestre **não escolhe o formato**. Ele cria a quest e vai montando a estrutura
   - **Legend in the Mist:** caderno de couro, pergaminho de folclore, tábua entalhada, carta;
   - **Land of Eem:** livro ilustrado, diário de explorador, carta dobrada.
 - Cada suporte define se usa duas páginas lado a lado ou uma página só.
+- ✅ **Arte aprovada — Daggerheart (10/12/2026):** livro aberto, pergaminho enrolado, cartaz de missões e carta, pintados à mão, mood estrada gasta. Os demais suportes ainda usam visual provisório.
 - **Páginas com animação de folhear.** Estrutura padrão: Capa (título, emblema, status, descrição, relógio/contador) → NPCs-chave → Dicas do mestre → Anotações dos jogadores.
 - O mestre pode **reordenar e criar páginas**, escolher o que entra em cada uma e colocar imagens.
 - O mestre também pode trocar a textura e a moldura.
