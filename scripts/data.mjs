@@ -20,7 +20,11 @@ export const PIN_SETS = {
   "cityofmist-alfinete": { label: "Alfinete de quadro", ext: "png", theme: "cityofmist" },
   "cityofmist-neon": { label: "Placa de rua neon", ext: "png", theme: "cityofmist" },
   "cityofmist-distintivo": { label: "Distintivo de detetive", ext: "png", theme: "cityofmist" },
-  "cityofmist-celular": { label: "Pin de celular", ext: "png", theme: "cityofmist" }
+  "cityofmist-celular": { label: "Pin de celular", ext: "png", theme: "cityofmist" },
+  "litm-pedra": { label: "Pedra rúnica", ext: "png", theme: "litm" },
+  "litm-lanterna": { label: "Lanterna de névoa", ext: "png", theme: "litm" },
+  "litm-placa": { label: "Placa de madeira", ext: "png", theme: "litm" },
+  "litm-amuleto": { label: "Amuleto de folclore", ext: "png", theme: "litm" }
 };
 export const ROLES = ["Contratante", "Informante", "Aliado", "Suspeito", "Alvo", "Adversário"];
 
