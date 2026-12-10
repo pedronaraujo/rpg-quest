@@ -16,22 +16,22 @@ export const STATUS = {
 export const EMBLEMS = ["espada", "chave", "lua", "coroa", "olho", "estrela", "caveira", "torre"];
 export const PIN_SETS = {
   generico: { label: "Genérico (provisório)", ext: "svg", theme: null },
-  "daggerheart-brasao": { label: "Brasão heroico", ext: "png", theme: "daggerheart" },
-  "daggerheart-pergaminho": { label: "Selo de pergaminho", ext: "png", theme: "daggerheart" },
-  "daggerheart-lanterna": { label: "Lanterna de viagem", ext: "png", theme: "daggerheart" },
-  "daggerheart-moeda": { label: "Moeda gravada", ext: "png", theme: "daggerheart" },
-  "cityofmist-alfinete": { label: "Alfinete de quadro", ext: "png", theme: "cityofmist" },
-  "cityofmist-neon": { label: "Placa de rua neon", ext: "png", theme: "cityofmist" },
-  "cityofmist-distintivo": { label: "Distintivo de detetive", ext: "png", theme: "cityofmist" },
-  "cityofmist-celular": { label: "Pin de celular", ext: "png", theme: "cityofmist" },
-  "litm-pedra": { label: "Pedra rúnica", ext: "png", theme: "litm" },
-  "litm-lanterna": { label: "Lanterna de névoa", ext: "png", theme: "litm" },
-  "litm-placa": { label: "Placa de madeira", ext: "png", theme: "litm" },
-  "litm-amuleto": { label: "Amuleto de folclore", ext: "png", theme: "litm" },
-  "eem-bolota": { label: "Bolota de carvalho", ext: "png", theme: "eem" },
-  "eem-cogumelo": { label: "Cogumelo de casinha", ext: "png", theme: "eem" },
-  "eem-folha": { label: "Folha de mapa", ext: "png", theme: "eem" },
-  "eem-pena": { label: "Pena de passarinho", ext: "png", theme: "eem" }
+  "daggerheart-brasao": { label: "Brasão heroico", ext: "webp", theme: "daggerheart" },
+  "daggerheart-pergaminho": { label: "Selo de pergaminho", ext: "webp", theme: "daggerheart" },
+  "daggerheart-lanterna": { label: "Lanterna de viagem", ext: "webp", theme: "daggerheart" },
+  "daggerheart-moeda": { label: "Moeda gravada", ext: "webp", theme: "daggerheart" },
+  "cityofmist-alfinete": { label: "Alfinete de quadro", ext: "webp", theme: "cityofmist" },
+  "cityofmist-neon": { label: "Placa de rua neon", ext: "webp", theme: "cityofmist" },
+  "cityofmist-distintivo": { label: "Distintivo de detetive", ext: "webp", theme: "cityofmist" },
+  "cityofmist-celular": { label: "Pin de celular", ext: "webp", theme: "cityofmist" },
+  "litm-pedra": { label: "Pedra rúnica", ext: "webp", theme: "litm" },
+  "litm-lanterna": { label: "Lanterna de névoa", ext: "webp", theme: "litm" },
+  "litm-placa": { label: "Placa de madeira", ext: "webp", theme: "litm" },
+  "litm-amuleto": { label: "Amuleto de folclore", ext: "webp", theme: "litm" },
+  "eem-bolota": { label: "Bolota de carvalho", ext: "webp", theme: "eem" },
+  "eem-cogumelo": { label: "Cogumelo de casinha", ext: "webp", theme: "eem" },
+  "eem-folha": { label: "Folha de mapa", ext: "webp", theme: "eem" },
+  "eem-pena": { label: "Pena de passarinho", ext: "webp", theme: "eem" }
 };
 export const ROLES = ["Contratante", "Informante", "Aliado", "Suspeito", "Alvo", "Adversário"];
 
