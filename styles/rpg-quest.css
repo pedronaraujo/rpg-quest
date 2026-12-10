@@ -115,7 +115,6 @@
 .rq-support-litm-carta .rq-page { max-width: 560px; margin: 0 auto; transform: rotate(-.6deg); }
 .rq-support-litm-pergaminho .rq-page { border-top: 18px solid #c9a66b; border-bottom: 18px solid #c9a66b; }
 .rq-support-cityofmist-quadro .rq-page { background: #8a6a45; }
-.rq-support-cityofmist-quadro .rq-page > * { background: #f4efe1; padding: 6px; }
 .rq-support-litm-tabua .rq-page { background: #8b6b46; color: #f3e6cc; }
 .rq-support-litm-cartaz .rq-page { border: 6px double var(--rq-edge); }
 
@@ -256,3 +255,21 @@
 .rq-support-daggerheart-carta .rq-cover-closed { --rq-closed-ratio: 1400 / 995; }
 .rq-support-daggerheart-carta .rq-closed-title { left: 50%; top: 24%; width: 60%; font-size: 1.9em; }
 .rq-support-daggerheart-carta .rq-closed-emblem { left: 50%; top: 52.9%; width: 9%; filter: brightness(.3) sepia(1) saturate(3) hue-rotate(-30deg); opacity: .75; }
+
+/* ---------- Suportes com arte — City of Mist ---------- */
+.rq-support-cityofmist-caderno .rq-pages { --rq-art: url("../assets/supports/cityofmist-caderno.webp"); aspect-ratio: 1600 / 1009; padding: 5% 8% 6% 11%; column-gap: 14%; }
+.rq-support-cityofmist-pasta .rq-pages { --rq-art: url("../assets/supports/cityofmist-pasta.webp"); aspect-ratio: 1600 / 1149; padding: 8% 7% 8% 5%; column-gap: 10%; }
+.rq-support-cityofmist-pasta .rq-pages .rq-page:last-child { padding-top: 34%; }
+.rq-support-cityofmist-quadro .rq-pages { --rq-art: url("../assets/supports/cityofmist-quadro.webp"); aspect-ratio: 1600 / 1201; padding: 14% 31.5% 13% 31.5%; }
+.rq-support-cityofmist-celular .rq-pages { --rq-art: url("../assets/supports/cityofmist-celular.webp"); aspect-ratio: 1000 / 1694; padding: 20% 18% 14% 18.6%; }
+.rq-support-cityofmist-computador .rq-pages { --rq-art: url("../assets/supports/cityofmist-computador.webp"); aspect-ratio: 1000 / 739; padding: 15.4% 23% 19.3% 24%; }
+.rq-support-cityofmist-celular .rq-pages.rq-art .rq-page, .rq-support-cityofmist-computador .rq-pages.rq-art .rq-page { color: #d9efe2; --rq-ink: #d9efe2; --rq-edge: #6fae8a; }
+.rq-support-cityofmist-computador .rq-pages.rq-art .rq-page { text-shadow: 0 0 6px rgba(120,255,170,.35); }
+.rq-support-cityofmist-celular .rq-note, .rq-support-cityofmist-computador .rq-note { color: #f2e6b8; }
+.rq-support-cityofmist-celular .rq-page-head h2, .rq-support-cityofmist-computador .rq-page-head h2 { color: inherit; }
+.rq-support-cityofmist-caderno .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-caderno-fechado.webp"); --rq-closed-ratio: 1000 / 1055; }
+.rq-support-cityofmist-caderno .rq-closed-title { left: 47%; top: 38%; width: 52%; font-size: 1.9em; color: #efe2c2; text-shadow: 0 2px 3px #000; }
+.rq-support-cityofmist-caderno .rq-closed-emblem { left: 47%; top: 60%; width: 18%; filter: brightness(1.1) drop-shadow(0 2px 2px #000); }
+.rq-support-cityofmist-pasta .rq-cover-closed { --rq-closed-art: url("../assets/supports/cityofmist-pasta-fechado.webp"); --rq-closed-ratio: 1000 / 1353; }
+.rq-support-cityofmist-pasta .rq-closed-title { left: 48%; top: 38%; width: 64%; font-size: 2em; color: #2a2016; }
+.rq-support-cityofmist-pasta .rq-closed-emblem { left: 48%; top: 60%; width: 20%; filter: brightness(.2) sepia(1) saturate(4) hue-rotate(-35deg); opacity: .75; }
