@@ -2,7 +2,7 @@
   "id": "rpg-quest",
   "title": "RPG Quest — Quests no Mapa",
   "description": "Marca as quests no mapa da campanha, com livro da quest, revelação por jogador, NPCs-chave, anotações, etapas, contador, relógio e animações de sucesso e falha.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "authors": [
     {
       "name": "Pedro Tostes"

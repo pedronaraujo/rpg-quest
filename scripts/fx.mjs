@@ -22,7 +22,13 @@ function soundFor(q, kind, v) {
   return `modules/${MOD}/assets/sounds/${name}.ogg`;
 }
 
-const fxImg = (n) => `modules/${MOD}/assets/fx/${n}.webp`;
+const fxImg = (n) => foundry.utils.getRoute(`modules/${MOD}/assets/fx/${n}.webp`);
+// Sons ausentes: testa uma vez e não tenta de novo (evita 404 repetidos).
+const soundOk = new Map();
+async function playSound(src) {
+  if (!soundOk.has(src)) soundOk.set(src, await fetch(src, { method: "HEAD" }).then(r => r.ok).catch(() => false));
+  if (soundOk.get(src)) foundry.audio.AudioHelper.play({ src, volume: 0.8, autoplay: true, loop: false }, false);
+}
 
 export function playFx({ entryId, kind, local = false, questData = null }) {
   const q = questData ?? getQuest(game.journal.get(entryId));
@@ -31,8 +37,8 @@ export function playFx({ entryId, kind, local = false, questData = null }) {
   const v = variant(q, kind, style);
   const phrase = q.fx.frases?.[kind] ?? "";
   const sup = SUPPORTS[q.support] ?? {};
-  const art = sup.img ? `modules/${MOD}/assets/supports/${q.support}${sup.closed ? "-fechado" : ""}.webp` : "";
-  foundry.audio.AudioHelper.play({ src: soundFor(q, kind, v), volume: 0.8, autoplay: true, loop: false }, false)?.catch?.(() => {});
+  const art = sup.img ? foundry.utils.getRoute(`modules/${MOD}/assets/supports/${q.support}${sup.closed ? "-fechado" : ""}.webp`) : "";
+  playSound(soundFor(q, kind, v));
 
   const emblem = `modules/${MOD}/assets/emblems/${q.emblem}.svg`;
   const paper = (extra = "") => `<div class="rq-fx-paper ${art ? "rq-has-art" : ""} ${extra}" style="${art ? `background-image:url('${art}')` : ""}">
