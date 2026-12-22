@@ -1,5 +1,358 @@
 {
-  "RPGQUEST.Title": "Quests",
-  "RPGQUEST.Panel": "Painel de Quests",
-  "RPGQUEST.NewQuest": "Nova quest"
+ "RQ": {
+  "Cancelar": "Cancelar",
+  "Salvar": "Salvar",
+  "Fechar": "Fechar",
+  "Desfazer": "Desfazer",
+  "Pasta": "Quests",
+  "Quest": {
+   "nova": "Nova quest",
+   "copia": "{titulo} (cópia)"
+  },
+  "Status": {
+   "titulo": "Status",
+   "disponivel": "Disponível",
+   "andamento": "Em andamento",
+   "concluida": "Concluída",
+   "falhou": "Falhou"
+  },
+  "Grupo": {
+   "andamento": "Em andamento",
+   "disponivel": "Disponíveis",
+   "concluida": "Concluídas",
+   "falhou": "Falharam"
+  },
+  "Formato": {
+   "simples": "Formato: quest simples.",
+   "contador": "Formato: quest com contador.",
+   "etapas": "Formato: quest em etapas.",
+   "etapasContador": "Formato: etapas com contador."
+  },
+  "Frase": {
+   "falha": "A missão fracassou.",
+   "sucesso": "Missão cumprida!",
+   "etapa": "A jornada continua…"
+  },
+  "Olho": {
+   "titulo": "Quem pode ver",
+   "quest": "Quem pode ver a quest",
+   "paraTodos": "Revelar para todos",
+   "ninguem": "Esconder",
+   "todos": "Todos veem",
+   "alguns": "Alguns veem",
+   "oculto": "Oculto",
+   "semJogadores": "Este mundo ainda não tem jogadores."
+  },
+  "Painel": {
+   "titulo": "Quests",
+   "buscar": "Buscar quest ou objetivo",
+   "todas": "Todas",
+   "irAoPin": "Ir até o pin no mapa",
+   "abrir": "Abrir a quest",
+   "mais": "Mais ações",
+   "limpar": "Mostrar todas",
+   "nadaBusca": "Nenhuma quest combina com a busca.",
+   "nadaFiltro": "Nenhuma quest com este status.",
+   "vazioMestre": "Crie a primeira quest e coloque o pin dela no mapa.",
+   "vazioJogador": "Nenhuma quest por enquanto. Elas aparecem aqui quando o mestre as revelar.",
+   "criarPrimeira": "Criar quest"
+  },
+  "Rastreador": {
+   "dica": "Abrir o painel de quests (Shift+Q)",
+   "novas": "Disponíveis: {n}",
+   "desdobrar": "Mostrar ou esconder as quests em andamento"
+  },
+  "Acao": {
+   "editar": "Editar",
+   "status": "Mudar status",
+   "colocarPins": "Colocar pins no mapa ({n})",
+   "duplicar": "Duplicar",
+   "apagar": "Apagar"
+  },
+  "Apagar": {
+   "titulo": "Apagar “{titulo}”?",
+   "texto": "A quest, os pins no mapa e as anotações dos jogadores somem de vez.",
+   "confirmar": "Apagar quest"
+  },
+  "Fim": {
+   "sucesso": "Concluir “{titulo}”?",
+   "falha": "Marcar “{titulo}” como falha?",
+   "texto": "A animação aparece na tela de todos os jogadores que veem a quest.",
+   "animar": "Com animação",
+   "semAnimar": "Sem animação"
+  },
+  "Mostrar": {
+   "feito": "Quest aberta na tela dos jogadores",
+   "soQuemVe": "Só para quem já pode ver a quest."
+  },
+  "Aviso": {
+   "status": "Status: {status}",
+   "etapa": "Etapa atual: {nome}",
+   "nota": "{nome} fez uma anotação",
+   "quest": "Nova quest",
+   "dica": "Nova informação",
+   "npc": "Novo personagem conhecido",
+   "pagina": "Nova página na quest",
+   "apagou": {
+    "nota": "Anotação apagada",
+    "etapa": "Etapa apagada",
+    "objetivo": "Objetivo apagado",
+    "npc": "Personagem retirado",
+    "dica": "Dica apagada",
+    "pagina": "Página apagada"
+   }
+  },
+  "Pin": {
+   "colocar": "Clique no mapa para colocar “{nome}”",
+   "dica": "Esc cancela. Roda do mouse e botão direito movem o mapa.",
+   "faltam": "Depois deste, faltam {n}. Esc encerra.",
+   "fora": "Clique dentro do mapa.",
+   "semCena": "Abra uma cena primeiro",
+   "semCenaDica": "Os pins ficam presos a uma cena do Foundry.",
+   "nenhum": "Esta quest não tem pin visível no mapa",
+   "nenhumDica": "Coloque um em Editar, na aba Etapas e pins.",
+   "outraCena": "O pin está na cena “{cena}”",
+   "semPin": "{n} objetivos sem pin no mapa",
+   "colocarTodos": "Colocar agora",
+   "por": "Pôr no mapa",
+   "mover": "Mudar o pin de lugar (clique ou arraste até o mapa)",
+   "arraste": "Clique e escolha o ponto, ou arraste até o mapa",
+   "ver": "Ver o pin em “{cena}”",
+   "umSemPin": "1 objetivo sem pin no mapa"
+  },
+  "Doc": {
+   "arrastar": "Arrastar",
+   "mapa": "Ver no mapa",
+   "editar": "Editar a quest",
+   "mostrar": "Mostrar aos jogadores",
+   "comoJogador": "Ver como o grupo vê",
+   "voltarMestre": "Voltar à visão do mestre",
+   "anterior": "Página anterior",
+   "proxima": "Próxima página",
+   "secoes": "Seções",
+   "tamanho": "Arraste para mudar o tamanho",
+   "abrir": "Abrir “{titulo}”",
+   "desbloquear": "toque para desbloquear",
+   "objetivos": "Objetivos"
+  },
+  "Secao": {
+   "resumo": "Resumo",
+   "npcs": "Personagens",
+   "dicas": "Dicas e informações",
+   "notas": "Anotações"
+  },
+  "Nota": {
+   "escreva": "Escreva aqui…",
+   "anotar": "Anotar",
+   "todosLeem": "Todos leem",
+   "soMestre": "Só eu e o mestre",
+   "particular": "Particular: só o autor e o mestre leem",
+   "editar": "Editar anotação",
+   "apagar": "Apagar anotação"
+  },
+  "Editor": {
+   "titulo": "Editar quest",
+   "verDocumento": "Ver documento",
+   "reordenar": "Arraste para mudar a ordem (ou use as setas do teclado)",
+   "aba": {
+    "resumo": "Resumo",
+    "etapas": "Etapas e pins",
+    "npcs": "Personagens",
+    "dicas": "Dicas",
+    "paginas": "Páginas",
+    "visual": "Aparência",
+    "fx": "Animações"
+   }
+  },
+  "Campo": {
+   "titulo": "Título",
+   "descricao": "Descrição",
+   "descricaoDica": "O que os personagens sabem ao receber a missão",
+   "formatacao": "**negrito**, *itálico*, # subtítulo, - lista, > citação. Solte aqui um documento do Foundry para criar um link."
+  },
+  "Relogio": {
+   "titulo": "Relógio",
+   "usar": "Usar relógio nesta quest",
+   "explica": "Conta o tempo ou a ameaça. Aparece no pin e no documento, e só você avança.",
+   "fatias": "{n} fatias",
+   "menosFatias": "Menos fatias",
+   "maisFatias": "Mais fatias",
+   "valor": "Relógio: {v} de {n}",
+   "cheio": "O relógio encheu",
+   "cheioTexto": "O que acontece com “{titulo}”? Só você vê esta pergunta.",
+   "falhar": "A quest falha",
+   "maisTempo": "Dar mais tempo",
+   "manter": "Manter como está"
+  },
+  "Etapa": {
+   "nome": "Etapa {n}",
+   "num": "Etapa {n}",
+   "de": "Etapa {n} de {total}",
+   "explica": "Cada objetivo tem o próprio pin. Vários na mesma etapa viram um contador, e os jogadores só veem a etapa atual.",
+   "titulo": "Nome da etapa",
+   "atual": "Atual",
+   "voltar": "Voltar a esta etapa",
+   "irPara": "Pular para esta etapa",
+   "apagar": "Apagar etapa",
+   "adicionar": "Adicionar etapa"
+  },
+  "Objetivo": {
+   "novo": "Primeiro objetivo",
+   "titulo": "Objetivo",
+   "dica": "O que precisa ser feito",
+   "marcar": "Marcar como feito",
+   "apagar": "Apagar objetivo",
+   "adicionar": "Adicionar objetivo"
+  },
+  "Npc": {
+   "arraste": "Arraste para cá um ator do Foundry: NPC, personagem ou adversário.",
+   "papel": "Função na quest",
+   "tirar": "Tirar da quest",
+   "sumiu": "Personagem apagado do mundo",
+   "soAtor": "Só atores do Foundry entram aqui"
+  },
+  "Papel": {
+   "contratante": "Contratante",
+   "informante": "Informante",
+   "aliado": "Aliado",
+   "suspeito": "Suspeito",
+   "alvo": "Alvo",
+   "adversario": "Adversário"
+  },
+  "Dica": {
+   "explica": "Prepare tudo antes. Durante a sessão, toque no olho da dica para revelá-la.",
+   "titulo": "Dica",
+   "dica": "O que os personagens podem descobrir",
+   "apagar": "Apagar dica",
+   "adicionar": "Adicionar dica"
+  },
+  "Pagina": {
+   "explica": "Esta é a ordem das seções no documento. O texto se distribui sozinho pelas páginas.",
+   "titulo": "Título da página",
+   "semTitulo": "Página sem título",
+   "texto": "Texto",
+   "imagem": "Pôr imagem",
+   "trocarImagem": "Trocar imagem",
+   "semImagem": "Tirar imagem",
+   "meia": "Meia página",
+   "inteira": "Página inteira",
+   "apagar": "Apagar página",
+   "adicionar": "Adicionar página"
+  },
+  "Visual": {
+   "padrao": "Usar este visual nas próximas quests",
+   "padraoFeito": "As próximas quests nascem com este visual",
+   "suporte": "Documento",
+   "emblema": "Emblema",
+   "emblemaDica": "A silhueta que identifica esta quest no pin, no painel e na capa.",
+   "pins": "Pins do mapa",
+   "meus": "Meus ícones (valem para o mundo todo)",
+   "escolher": "Escolher imagem",
+   "tirar": "Tirar imagem",
+   "usarMeus": "Usar meus ícones nesta quest",
+   "usandoMeus": "Usando meus ícones",
+   "tamanhoPin": "Tamanho do pin",
+   "tam": {
+    "p": "Pequeno",
+    "m": "Médio",
+    "g": "Grande"
+   },
+   "letras": "Letras",
+   "letra": {
+    "title": "Títulos",
+    "body": "Texto do mestre",
+    "notes": "Anotações dos jogadores"
+   }
+  },
+  "Sistema": {
+   "daggerheart": "Daggerheart",
+   "cityofmist": "City of Mist",
+   "litm": "Legend in the Mist",
+   "eem": "Land of Eem"
+  },
+  "Suporte": {
+   "daggerheart-livro": "Livro",
+   "daggerheart-pergaminho": "Pergaminho",
+   "daggerheart-cartaz": "Cartaz",
+   "daggerheart-carta": "Carta",
+   "cityofmist-pasta": "Pasta de arquivo",
+   "cityofmist-caderno": "Caderno de detetive",
+   "cityofmist-quadro": "Quadro de pistas",
+   "cityofmist-celular": "Celular",
+   "cityofmist-computador": "Computador",
+   "litm-caderno": "Caderno de couro",
+   "litm-pergaminho": "Pergaminho",
+   "litm-tabua": "Tábua entalhada",
+   "litm-carta": "Carta",
+   "eem-livro": "Livro ilustrado",
+   "eem-diario": "Diário de explorador",
+   "eem-carta": "Carta de folha"
+  },
+  "Pins": {
+   "daggerheart-brasao": "Brasão",
+   "daggerheart-pergaminho": "Pergaminho",
+   "daggerheart-lanterna": "Lanterna",
+   "daggerheart-moeda": "Moeda",
+   "cityofmist-alfinete": "Papel com alfinete",
+   "cityofmist-neon": "Neon",
+   "cityofmist-distintivo": "Distintivo",
+   "cityofmist-celular": "Celular",
+   "litm-pedra": "Pedra rúnica",
+   "litm-lanterna": "Lanterna de névoa",
+   "litm-placa": "Placa de madeira",
+   "litm-amuleto": "Amuleto",
+   "eem-bolota": "Bolota",
+   "eem-cogumelo": "Cogumelo",
+   "eem-folha": "Folha",
+   "eem-pena": "Pena"
+  },
+  "Emblema": {
+   "espada": "Espada",
+   "chave": "Chave",
+   "lua": "Lua",
+   "coroa": "Coroa",
+   "olho": "Olho",
+   "estrela": "Estrela",
+   "caveira": "Caveira",
+   "torre": "Torre"
+  },
+  "Fx": {
+   "explica": "Aparecem na tela de todos quando a quest avança. A prévia toca só para você.",
+   "etapa": "Ao virar a etapa",
+   "sucesso": "Ao concluir",
+   "falha": "Ao falhar",
+   "previa": "Ver prévia",
+   "soVoce": "Prévia: só você está vendo",
+   "frase": "Frase na tela",
+   "fraseDica": "Deixe vazio para não mostrar frase",
+   "somPadrao": "Som padrão",
+   "escolherSom": "Escolher som",
+   "ouvir": "Ouvir",
+   "carimbo": "CASO ENCERRADO",
+   "notificacao": "Caso encerrado",
+   "estilo": {
+    "fogo": "Fogo",
+    "punhal": "Punhal",
+    "rasgo": "Rasgo",
+    "selo": "Selo",
+    "iluminada": "Página iluminada",
+    "estandarte": "Estandarte"
+   }
+  },
+  "Config": {
+   "atalho": "Abrir ou fechar o painel de quests",
+   "tracker": {
+    "nome": "Mostrar o botão de quests na tela",
+    "dica": "Botão flutuante que abre o painel e lista as quests em andamento. Dá para arrastá-lo."
+   },
+   "sound": {
+    "nome": "Sons das animações",
+    "dica": "Toca um som quando uma quest avança, termina ou falha."
+   },
+   "textSize": {
+    "nome": "Tamanho do texto nos documentos",
+    "dica": "Aumente se tiver dificuldade para ler. O texto se redistribui pelas páginas."
+   }
+  }
+ }
 }

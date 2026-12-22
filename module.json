@@ -1,8 +1,8 @@
 {
   "id": "rpg-quest",
   "title": "RPG Quest — Quests no Mapa",
-  "description": "Marca as quests no mapa da campanha, com livro da quest, revelação por jogador, NPCs-chave, anotações, etapas, contador, relógio e animações de sucesso e falha.",
-  "version": "0.1.1",
+  "description": "Organiza as quests no mapa da campanha: pins que mudam com o status, documentos ilustrados, revelação por jogador, etapas, relógio, anotações e animações.",
+  "version": "0.2.0",
   "authors": [
     {
       "name": "Pedro Tostes"
@@ -17,7 +17,9 @@
   ],
   "styles": [
     "styles/fonts.css",
-    "styles/rpg-quest.css"
+    "styles/ui.css",
+    "styles/doc.css",
+    "styles/fx.css"
   ],
   "languages": [
     {
@@ -28,7 +30,7 @@
     {
       "lang": "en",
       "name": "English",
-      "path": "lang/pt-BR.json"
+      "path": "lang/en.json"
     }
   ],
   "socket": true,

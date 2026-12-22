@@ -1,0 +1,358 @@
+{
+ "RQ": {
+  "Cancelar": "Cancel",
+  "Salvar": "Save",
+  "Fechar": "Close",
+  "Desfazer": "Undo",
+  "Pasta": "Quests",
+  "Quest": {
+   "nova": "New quest",
+   "copia": "{titulo} (copy)"
+  },
+  "Status": {
+   "titulo": "Status",
+   "disponivel": "Available",
+   "andamento": "In progress",
+   "concluida": "Completed",
+   "falhou": "Failed"
+  },
+  "Grupo": {
+   "andamento": "In progress",
+   "disponivel": "Available",
+   "concluida": "Completed",
+   "falhou": "Failed"
+  },
+  "Formato": {
+   "simples": "Format: single step.",
+   "contador": "Format: counter.",
+   "etapas": "Format: staged quest.",
+   "etapasContador": "Format: stages with a counter."
+  },
+  "Frase": {
+   "falha": "The quest has failed.",
+   "sucesso": "Quest complete!",
+   "etapa": "The journey goes on…"
+  },
+  "Olho": {
+   "titulo": "Who can see this",
+   "quest": "Who can see the quest",
+   "paraTodos": "Reveal to everyone",
+   "ninguem": "Hide",
+   "todos": "Everyone sees it",
+   "alguns": "Some see it",
+   "oculto": "Hidden",
+   "semJogadores": "This world has no players yet."
+  },
+  "Painel": {
+   "titulo": "Quests",
+   "buscar": "Search quests or objectives",
+   "todas": "All",
+   "irAoPin": "Go to the pin on the map",
+   "abrir": "Open the quest",
+   "mais": "More actions",
+   "limpar": "Show all",
+   "nadaBusca": "No quest matches your search.",
+   "nadaFiltro": "No quest with this status.",
+   "vazioMestre": "Create the first quest and place its pin on the map.",
+   "vazioJogador": "No quests yet. They show up here when the GM reveals them.",
+   "criarPrimeira": "Create quest"
+  },
+  "Rastreador": {
+   "dica": "Open the quest panel (Shift+Q)",
+   "novas": "Available: {n}",
+   "desdobrar": "Show or hide quests in progress"
+  },
+  "Acao": {
+   "editar": "Edit",
+   "status": "Change status",
+   "colocarPins": "Place pins on the map ({n})",
+   "duplicar": "Duplicate",
+   "apagar": "Delete"
+  },
+  "Apagar": {
+   "titulo": "Delete “{titulo}”?",
+   "texto": "The quest, its map pins and the players’ notes are gone for good.",
+   "confirmar": "Delete quest"
+  },
+  "Fim": {
+   "sucesso": "Complete “{titulo}”?",
+   "falha": "Mark “{titulo}” as failed?",
+   "texto": "The animation plays for every player who can see the quest.",
+   "animar": "With animation",
+   "semAnimar": "Without animation"
+  },
+  "Mostrar": {
+   "feito": "Quest opened on the players’ screens",
+   "soQuemVe": "Only for those who can already see it."
+  },
+  "Aviso": {
+   "status": "Status: {status}",
+   "etapa": "Current stage: {nome}",
+   "nota": "{nome} wrote a note",
+   "quest": "New quest",
+   "dica": "New information",
+   "npc": "New character revealed",
+   "pagina": "New page in the quest",
+   "apagou": {
+    "nota": "Note deleted",
+    "etapa": "Stage deleted",
+    "objetivo": "Objective deleted",
+    "npc": "Character removed",
+    "dica": "Hint deleted",
+    "pagina": "Page deleted"
+   }
+  },
+  "Pin": {
+   "colocar": "Click the map to place “{nome}”",
+   "dica": "Esc cancels. The wheel and right button move the map.",
+   "faltam": "{n} more after this one. Esc stops.",
+   "fora": "Click inside the map.",
+   "semCena": "Open a scene first",
+   "semCenaDica": "Pins belong to a Foundry scene.",
+   "nenhum": "This quest has no visible pin on the map",
+   "nenhumDica": "Place one in Edit, under Stages and pins.",
+   "outraCena": "The pin is in the scene “{cena}”",
+   "semPin": "{n} objectives have no pin on the map",
+   "colocarTodos": "Place now",
+   "por": "Place on map",
+   "mover": "Move the pin (click or drag to the map)",
+   "arraste": "Click and pick a spot, or drag to the map",
+   "ver": "See the pin in “{cena}”",
+   "umSemPin": "1 objective has no pin on the map"
+  },
+  "Doc": {
+   "arrastar": "Drag",
+   "mapa": "See on the map",
+   "editar": "Edit the quest",
+   "mostrar": "Show to players",
+   "comoJogador": "See what the party sees",
+   "voltarMestre": "Back to the GM view",
+   "anterior": "Previous page",
+   "proxima": "Next page",
+   "secoes": "Sections",
+   "tamanho": "Drag to resize",
+   "abrir": "Open “{titulo}”",
+   "desbloquear": "tap to unlock",
+   "objetivos": "Objectives"
+  },
+  "Secao": {
+   "resumo": "Summary",
+   "npcs": "Characters",
+   "dicas": "Hints and information",
+   "notas": "Notes"
+  },
+  "Nota": {
+   "escreva": "Write here…",
+   "anotar": "Write it down",
+   "todosLeem": "Everyone reads it",
+   "soMestre": "Only me and the GM",
+   "particular": "Private: only the author and the GM read it",
+   "editar": "Edit note",
+   "apagar": "Delete note"
+  },
+  "Editor": {
+   "titulo": "Edit quest",
+   "verDocumento": "View document",
+   "reordenar": "Drag to reorder (or use the arrow keys)",
+   "aba": {
+    "resumo": "Summary",
+    "etapas": "Stages and pins",
+    "npcs": "Characters",
+    "dicas": "Hints",
+    "paginas": "Pages",
+    "visual": "Appearance",
+    "fx": "Animations"
+   }
+  },
+  "Campo": {
+   "titulo": "Title",
+   "descricao": "Description",
+   "descricaoDica": "What the characters know when they take the quest",
+   "formatacao": "**bold**, *italic*, # subheading, - list, > quote. Drop a Foundry document here to link it."
+  },
+  "Relogio": {
+   "titulo": "Clock",
+   "usar": "Use a clock in this quest",
+   "explica": "Counts time or danger. It shows on the pin and in the document, and only you advance it.",
+   "fatias": "{n} segments",
+   "menosFatias": "Fewer segments",
+   "maisFatias": "More segments",
+   "valor": "Clock: {v} of {n}",
+   "cheio": "The clock is full",
+   "cheioTexto": "What happens to “{titulo}”? Only you see this question.",
+   "falhar": "The quest fails",
+   "maisTempo": "Give more time",
+   "manter": "Keep it as is"
+  },
+  "Etapa": {
+   "nome": "Stage {n}",
+   "num": "Stage {n}",
+   "de": "Stage {n} of {total}",
+   "explica": "Each objective has its own pin. Several in one stage become a counter, and players only see the current stage.",
+   "titulo": "Stage name",
+   "atual": "Current",
+   "voltar": "Go back to this stage",
+   "irPara": "Jump to this stage",
+   "apagar": "Delete stage",
+   "adicionar": "Add stage"
+  },
+  "Objetivo": {
+   "novo": "First objective",
+   "titulo": "Objective",
+   "dica": "What needs to be done",
+   "marcar": "Mark as done",
+   "apagar": "Delete objective",
+   "adicionar": "Add objective"
+  },
+  "Npc": {
+   "arraste": "Drag a Foundry actor here: NPC, character or adversary.",
+   "papel": "Role in the quest",
+   "tirar": "Remove from the quest",
+   "sumiu": "Character deleted from the world",
+   "soAtor": "Only Foundry actors go here"
+  },
+  "Papel": {
+   "contratante": "Quest giver",
+   "informante": "Informant",
+   "aliado": "Ally",
+   "suspeito": "Suspect",
+   "alvo": "Target",
+   "adversario": "Adversary"
+  },
+  "Dica": {
+   "explica": "Prepare everything beforehand. During the session, tap a hint’s eye to reveal it.",
+   "titulo": "Hint",
+   "dica": "What the characters may find out",
+   "apagar": "Delete hint",
+   "adicionar": "Add hint"
+  },
+  "Pagina": {
+   "explica": "This is the order of the sections in the document. The text flows through the pages by itself.",
+   "titulo": "Page title",
+   "semTitulo": "Untitled page",
+   "texto": "Text",
+   "imagem": "Add image",
+   "trocarImagem": "Change image",
+   "semImagem": "Remove image",
+   "meia": "Half page",
+   "inteira": "Full page",
+   "apagar": "Delete page",
+   "adicionar": "Add page"
+  },
+  "Visual": {
+   "padrao": "Use this look for new quests",
+   "padraoFeito": "New quests will start with this look",
+   "suporte": "Document",
+   "emblema": "Emblem",
+   "emblemaDica": "The silhouette that identifies this quest on the pin, the panel and the cover.",
+   "pins": "Map pins",
+   "meus": "My icons (shared by the whole world)",
+   "escolher": "Choose image",
+   "tirar": "Remove image",
+   "usarMeus": "Use my icons in this quest",
+   "usandoMeus": "Using my icons",
+   "tamanhoPin": "Pin size",
+   "tam": {
+    "p": "Small",
+    "m": "Medium",
+    "g": "Large"
+   },
+   "letras": "Lettering",
+   "letra": {
+    "title": "Titles",
+    "body": "GM text",
+    "notes": "Players’ notes"
+   }
+  },
+  "Sistema": {
+   "daggerheart": "Daggerheart",
+   "cityofmist": "City of Mist",
+   "litm": "Legend in the Mist",
+   "eem": "Land of Eem"
+  },
+  "Suporte": {
+   "daggerheart-livro": "Book",
+   "daggerheart-pergaminho": "Scroll",
+   "daggerheart-cartaz": "Notice",
+   "daggerheart-carta": "Letter",
+   "cityofmist-pasta": "Case folder",
+   "cityofmist-caderno": "Detective notebook",
+   "cityofmist-quadro": "Evidence board",
+   "cityofmist-celular": "Phone",
+   "cityofmist-computador": "Computer",
+   "litm-caderno": "Leather journal",
+   "litm-pergaminho": "Scroll",
+   "litm-tabua": "Carved board",
+   "litm-carta": "Letter",
+   "eem-livro": "Picture book",
+   "eem-diario": "Explorer’s diary",
+   "eem-carta": "Leaf letter"
+  },
+  "Pins": {
+   "daggerheart-brasao": "Crest",
+   "daggerheart-pergaminho": "Scroll",
+   "daggerheart-lanterna": "Lantern",
+   "daggerheart-moeda": "Coin",
+   "cityofmist-alfinete": "Pinned note",
+   "cityofmist-neon": "Neon",
+   "cityofmist-distintivo": "Badge",
+   "cityofmist-celular": "Phone",
+   "litm-pedra": "Runestone",
+   "litm-lanterna": "Mist lantern",
+   "litm-placa": "Wooden sign",
+   "litm-amuleto": "Charm",
+   "eem-bolota": "Acorn",
+   "eem-cogumelo": "Mushroom",
+   "eem-folha": "Leaf",
+   "eem-pena": "Feather"
+  },
+  "Emblema": {
+   "espada": "Sword",
+   "chave": "Key",
+   "lua": "Moon",
+   "coroa": "Crown",
+   "olho": "Eye",
+   "estrela": "Star",
+   "caveira": "Skull",
+   "torre": "Tower"
+  },
+  "Fx": {
+   "explica": "They play on everyone’s screen when the quest moves on. The preview is only for you.",
+   "etapa": "When a stage is done",
+   "sucesso": "On success",
+   "falha": "On failure",
+   "previa": "Preview",
+   "soVoce": "Preview: only you can see this",
+   "frase": "Line on screen",
+   "fraseDica": "Leave empty for no line",
+   "somPadrao": "Default sound",
+   "escolherSom": "Choose sound",
+   "ouvir": "Listen",
+   "carimbo": "CASE CLOSED",
+   "notificacao": "Case closed",
+   "estilo": {
+    "fogo": "Fire",
+    "punhal": "Dagger",
+    "rasgo": "Torn apart",
+    "selo": "Seal",
+    "iluminada": "Illuminated page",
+    "estandarte": "Banner"
+   }
+  },
+  "Config": {
+   "atalho": "Open or close the quest panel",
+   "tracker": {
+    "nome": "Show the quest button on screen",
+    "dica": "Floating button that opens the panel and lists quests in progress. You can drag it."
+   },
+   "sound": {
+    "nome": "Animation sounds",
+    "dica": "Plays a sound when a quest moves on, ends or fails."
+   },
+   "textSize": {
+    "nome": "Document text size",
+    "dica": "Raise it if the text is hard to read. It reflows across the pages."
+   }
+  }
+ }
+}

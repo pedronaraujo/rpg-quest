@@ -1,6 +1,22 @@
-# RPG Quest — Especificação do módulo (v0.1)
+# RPG Quest — Especificação do módulo
 
-> ⚠️ **Regra de produção:** todo ícone, imagem de livro/suporte, textura, moldura e animação precisa ser **aprovado pelo Pedro antes de ser produzido**. Propor primeiro (descrição ou esboço), aprovar, só então produzir.
+## Decisões da reescrita 0.2 (22/12/2026)
+
+A versão 0.2 refez código, interface e navegação, mantendo as artes aprovadas. O Pedro deixou estas decisões a cargo do Claude. Onde divergirem do texto original abaixo, valem estas:
+
+- **Acesso:** rastreador flutuante sempre na tela, Shift+Q, ferramentas nas camadas de Tokens e Notas e botão na aba de Diários.
+- **Leitura separada da edição:** o documento só mostra a quest; montar é no Editor, que grava sozinho. No documento, o mestre tem marcas discretas (olhos, caixas, relógio) e a visão do grupo.
+- **Diagramação automática:** o texto se distribui pelas páginas da arte. Não há barra de rolagem nem texto fora do papel.
+- **Pins:** colocados com prévia no cursor. Jogadores veem os pins da etapa atual; os de outras etapas aparecem apagados só para o mestre. Selos no pin: quem vê (só mestre), relógio e contador.
+- **Conclusão:** a última etapa pergunta antes de concluir. Status, etapas e exclusões têm Desfazer.
+- **Anotações:** guardadas no usuário que escreveu, funcionam sem o mestre conectado.
+- **Avisos:** o jogador é avisado quando o mestre revela algo novo; os demais, quando alguém anota.
+- **Animação da etapa:** a folha vira e a nova página traz o nome da etapa seguinte. O fogo segue uma borda irregular de papel queimando.
+- **Conjunto genérico provisório:** retirado; os quatro visuais ilustrados servem a qualquer sistema.
+
+---
+
+# Especificação original (10/12/2026)
 
 Módulo para Foundry VTT que marca no mapa da campanha onde estão as missões, o que os jogadores sabem sobre elas e como elas avançam.
 
