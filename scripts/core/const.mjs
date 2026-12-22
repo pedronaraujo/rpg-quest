@@ -101,4 +101,4 @@ export const emblemSrc = (name) => `${PATH}/assets/emblems/${name}.svg`;
 export const supportSrc = (key, closed) => `${PATH}/assets/supports/${key}${closed ? "-fechado" : ""}.webp`;
 export const thumbSrc = (key) => `${PATH}/assets/thumbs/${key}.webp`;
 /** Caminho absoluto, seguro dentro de CSS (url() em CSS resolve a partir da folha de estilo). */
-export const route = (p) => /^(https?:|data:|\/)/.test(p) ? p : foundry.utils.getRoute(p);
+export const route = (p) => /^(https?:|data:|blob:)/.test(p) ? p : new URL(p.startsWith("/") ? p : foundry.utils.getRoute(p), location.origin).href;
