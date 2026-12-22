@@ -95,9 +95,11 @@ export class QuestDoc extends foundry.applications.api.ApplicationV2 {
     const sup = this.sup, side = document.getElementById("sidebar")?.getBoundingClientRect();
     const freeW = (side?.left > innerWidth / 2 ? side.left : innerWidth) - GUTTER * 2 - 16, freeH = innerHeight - BAR * 2 - 8;
     const zoom = game.settings.get(MOD, "docZoom") || 1, wide = sup.ratio > 1;
-    const baseH = Math.min(wide ? 760 : 900, freeH), baseW = Math.min(wide ? 1160 : 900, freeW);
-    let w = Math.min(baseW, baseH * sup.ratio) * zoom;
-    w = Math.max(300, Math.min(w, innerWidth - 24, (innerHeight - 24) * sup.ratio));
+    const base = Math.min(wide ? 1160 : 900, freeW, Math.min(wide ? 760 : 900, freeH) * sup.ratio);
+    // O teto inclui as bolinhas em volta: a de mudar o tamanho nunca pode sair da tela.
+    const most = Math.max(160, Math.min(innerWidth - GUTTER * 2, (innerHeight - BAR * 2) * sup.ratio));
+    this.maxZoom = most / base;
+    const w = Math.min(most, Math.max(Math.min(300, most), base * zoom));
     this.w = Math.round(w); this.h = Math.round(w / sup.ratio);
     this.fs = Math.max(11, this.w * sup.fs / 100) * (game.settings.get(MOD, "textSize") || 1);
     const p = sup.pages;
@@ -267,8 +269,8 @@ export class QuestDoc extends foundry.applications.api.ApplicationV2 {
     </button>`)[0];
     doc.querySelector(".rq-stage").append(el);
     // Título comprido encolhe até caber na etiqueta.
-    const title = el.querySelector(".rq-cover-title"), max = (cw / c.ratio) * (c.title[5] ?? (c.ratio > 3 ? 0.3 : c.ratio > 1.6 ? 0.17 : 0.24));
-    for (let s = cw * size / 100; s > 7 && (title.scrollHeight > max || title.scrollWidth > title.clientWidth + 1); s *= 0.93) title.style.fontSize = `${s}px`;
+    const title = el.querySelector(".rq-cover-title"), max = (cw / c.ratio) * c.title[5] / 100;
+    for (let s = cw * size / 100; s > 5 && (title.scrollHeight > max || title.scrollWidth > title.clientWidth + 1); s *= 0.93) title.style.fontSize = `${s}px`;
   }
   async unfold() {
     if (this.busy) return;
@@ -359,13 +361,13 @@ export class QuestDoc extends foundry.applications.api.ApplicationV2 {
     const touch = ev.pointerType === "touch", select = page && !touch;
     if (select) return;
     if (!page) ev.preventDefault();
-    const sx = ev.clientX, sy = ev.clientY, { left, top } = this.position, z0 = game.settings.get(MOD, "docZoom") || 1, w0 = this.w;
+    const sx = ev.clientX, sy = ev.clientY, { left, top } = this.position, z0 = Math.min(game.settings.get(MOD, "docZoom") || 1, this.maxZoom), w0 = this.w;
     let z = z0;
     const move = (m) => {
       const dx = m.clientX - sx, dy = m.clientY - sy;
       if (!this.moved && Math.hypot(dx, dy) < 6) return;
       this.moved = true;
-      if (zoom) { z = Math.max(0.45, Math.min(1.6, z0 * (w0 + dx * 2) / w0)); doc.querySelector(".rq-stage").style.scale = z / z0; return; }
+      if (zoom) { z = Math.max(0.45, Math.min(1.6, this.maxZoom, z0 * (w0 + dx * 2) / w0)); doc.querySelector(".rq-stage").style.scale = z / z0; return; }
       if (page) return;
       this.setPosition({ left: left + dx, top: top + dy });
     };

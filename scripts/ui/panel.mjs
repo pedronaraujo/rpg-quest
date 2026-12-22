@@ -5,7 +5,7 @@ import { t, read, visibleQuests, progress, canSee, visState } from "../core/stor
 import * as ops from "../core/ops.mjs";
 import { pinSrc, focusPin, highlight, pinsOf, placePins } from "../core/pins.mjs";
 import { QuestDoc } from "./doc.mjs";
-import { esc, icon, button, clockSvg, eyeIcon, dressFrame, swapHTML, menuPopover, revealPopover, closePopover } from "./dom.mjs";
+import { esc, icon, button, clockSvg, eyeIcon, dressFrame, swapHTML, menuPopover, revealPopover, closePopover, keepOnScreen } from "./dom.mjs";
 
 const ORDER = ["andamento", "disponivel", "concluida", "falhou"];
 
@@ -50,6 +50,7 @@ export class QuestPanel extends foundry.applications.api.ApplicationV2 {
     const side = document.getElementById("sidebar")?.getBoundingClientRect(), right = side?.left > innerWidth / 2 ? side.left : innerWidth;
     this.setPosition({ left: Math.max(8, right - 410 - 20), top: 62, height: Math.min(640, innerHeight - 84) });
     this.bind(this.element.querySelector(".window-content"));
+    this.unfit = keepOnScreen(this);
     setTimeout(() => Hooks.callAll("rpgQuestPanel"), 0);
   }
 
@@ -108,5 +109,5 @@ export class QuestPanel extends foundry.applications.api.ApplicationV2 {
     root.addEventListener("pointerover", (ev) => { const id = ev.target.closest(".rq-row")?.dataset.id ?? null; if (id !== this.lit) { this.lit = id; highlight(id); } });
     root.addEventListener("pointerleave", () => { this.lit = null; highlight(null); });
   }
-  _onClose(o) { super._onClose(o); highlight(null); closePopover(); QuestPanel.#one = null; Hooks.callAll("rpgQuestPanel"); }
+  _onClose(o) { super._onClose(o); this.unfit?.(); highlight(null); closePopover(); QuestPanel.#one = null; Hooks.callAll("rpgQuestPanel"); }
 }

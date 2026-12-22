@@ -68,6 +68,7 @@ export function normalize(q) {
     .filter(s => FIXED_SECTIONS.includes(s) || q.pages.some(p => p.id === s));
   const fx = defaultFx();
   q.fx = Object.fromEntries(Object.keys(fx).map(k => [k, { ...fx[k], ...(q.fx?.[k] ?? {}) }]));
+  q.play ??= null;
   return q;
 }
 
@@ -113,14 +114,22 @@ function ownershipFor(q) {
   for (const u of players()) own[u.id] = canSee(q.vis, u) ? OBSERVER : NONE;
   return own;
 }
+/**
+ * A ordem de animação fica gravada na própria quest (q.play) e também segue por
+ * mensagem direta. Quem recebe confere o id e toca uma vez só: basta um dos dois
+ * caminhos chegar ao jogador.
+ */
 async function put(entry, q, rq) {
-  await entry.update({ name: q.title || t("Quest.nova"), ownership: ownershipFor(q), [`flags.${MOD}.${FLAG}`]: q }, { rq: rq ?? {} });
+  if (rq?.silent) q.play = null;
+  else if (rq?.fx) q.play = { id: uid(), kind: rq.fx, from: rq.from ?? null, to: rq.to ?? null };
+  await entry.update({ name: q.title || t("Quest.nova"), ownership: ownershipFor(q), [`flags.${MOD}.${FLAG}`]: q }, { rq: { silent: !!rq?.silent } });
+  if (!rq?.silent && rq?.fx) game.socket.emit(`module.${MOD}`, { type: "fx", entryId: entry.id, play: q.play, quest: q, from: game.user.id });
   for (const fn of afterWrite) await fn(entry, q);
 }
 /**
  * Altera a quest. As alterações da mesma quest entram em fila, então cliques
  * rápidos nunca se sobrescrevem. fn recebe uma cópia; devolver false cancela.
- * rq viaja com a gravação até todos os clientes (ex.: { fx: "sucesso" }).
+ * rq: { fx: "sucesso" | "falha" | "etapa", from, to } pede a animação para quem vê a quest.
  */
 export function mutate(entry, fn, { rq } = {}) {
   if (!game.user.isGM) return Promise.resolve(null);
@@ -145,7 +154,7 @@ export async function createQuest(data) {
 export function duplicateData(q) {
   const c = clone(q);
   c.title = t("Quest.copia", { titulo: q.title });
-  c.vis = vis(); c.status = "disponivel"; c.stage = 0; c.clock.value = 0;
+  c.vis = vis(); c.status = "disponivel"; c.stage = 0; c.clock.value = 0; c.play = null;
   const map = {};
   for (const s of c.stages) { s.id = uid(); for (const o of s.objectives) { o.id = uid(); o.done = false; } }
   for (const p of c.pages) { map[p.id] = uid(); p.id = map[p.id]; }

@@ -6,7 +6,7 @@ import * as ops from "../core/ops.mjs";
 import { pinSrc, pinsOf, placePins, focusPin } from "../core/pins.mjs";
 import { QuestDoc, openActor } from "./doc.mjs";
 import { playFx, playSound, defaultSound } from "./fx.mjs";
-import { esc, icon, button, eyeIcon, dressFrame, swapHTML, revealPopover, pickFile, dragData, clockSvg, toast, closePopover } from "./dom.mjs";
+import { esc, icon, button, eyeIcon, dressFrame, swapHTML, revealPopover, pickFile, dragData, clockSvg, toast, closePopover, keepOnScreen } from "./dom.mjs";
 
 const TABS = [["resumo", "scroll"], ["etapas", "flag"], ["npcs", "person"], ["dicas", "hint"], ["paginas", "page"], ["visual", "look"], ["fx", "film"]];
 const SECTION_ICON = { resumo: "scroll", npcs: "person", dicas: "hint", notas: "quill" };
@@ -31,6 +31,7 @@ export class QuestEditor extends foundry.applications.api.ApplicationV2 {
     const h = Math.min(680, innerHeight - 60), w = Math.min(780, innerWidth - 20);
     this.setPosition({ width: w, height: h, left: Math.max(10, Math.min(130, innerWidth - w - 10)), top: Math.max(10, (innerHeight - h) / 2) });
     this.bind(this.element.querySelector(".window-content"));
+    this.unfit = keepOnScreen(this);
   }
 
   /** Objetivos da etapa atual em diante que ainda não têm pin. */
@@ -252,5 +253,5 @@ export class QuestEditor extends foundry.applications.api.ApplicationV2 {
     }
   }
   async close(o) { await this.flush(); closePopover(); return super.close(o); }
-  _onClose(o) { super._onClose(o); QuestEditor.open.delete(this.entry.id); }
+  _onClose(o) { super._onClose(o); this.unfit?.(); QuestEditor.open.delete(this.entry.id); }
 }

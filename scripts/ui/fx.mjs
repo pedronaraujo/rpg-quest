@@ -15,7 +15,7 @@ async function coverCanvas(q) {
   g.drawImage(img, 0, 0, W, H);
   const T = c?.title ?? [p[0] + p[2] / 2, p[1] + p[3] * 0.3, p[2] * 0.9, 0, sup.ratio > 1 ? 3.2 : 6], E = c?.emblem ?? [p[0] + p[2] / 2, p[1] + p[3] * 0.62, sup.ratio > 1 ? 9 : 18, 0];
   const [ink, dye] = TONES[c?.tone ?? "paper"], rad = Math.PI / 180;
-  const max = H * (H / W < 0.33 ? 0.3 : H / W < 0.63 ? 0.17 : 0.26), w = W * T[2] / 100;
+  const max = H * (T[5] ?? 24) / 100, w = W * T[2] / 100;
   let size = W * T[4] / 100, lines = [];
   await document.fonts.load(`700 20px "${q.look.fonts.title}"`).catch(() => {});
   for (; size > 6; size *= 0.93) {
@@ -101,9 +101,12 @@ export const stopFx = () => live?.();
 export async function playFx(q, kind, { preview = false } = {}) {
   stopFx();
   const turn = ++ticket, cover = await coverCanvas(q).catch(e => { console.warn(`${MOD} | animação`, e); return null; });
-  if (turn !== ticket || !cover) return;                  // outra animação começou enquanto a arte carregava
-  const v = variant(q, kind), key = q.look.support, sup = SUPPORTS[key];
-  const page = v === "virar", ratio = page ? sup.ratio : cover.width / cover.height, img = cover.toDataURL("image/webp", 0.92), phrase = q.fx[kind].phrase.trim(), emblem = emblemSrc(q.emblem);
+  if (turn !== ticket) return;                            // outra animação começou enquanto a arte carregava
+  // Sem a capa montada (navegador que bloqueia canvas, por exemplo), usa a arte lisa e rasga em vez de queimar.
+  let v = variant(q, kind); if (!cover && v === "fogo") v = "rasgo";
+  const key = q.look.support, sup = SUPPORTS[key];
+  const page = v === "virar", shut = !!sup.closed && !sup.closed.screen,
+    ratio = page ? sup.ratio : shut ? sup.closed.ratio : sup.ratio, img = cover?.toDataURL("image/webp", 0.92) ?? route(supportSrc(key, shut)), phrase = q.fx[kind].phrase.trim(), emblem = emblemSrc(q.emblem);
   playSound(q.fx[kind].sound || defaultSound(q, kind));
   const paper = (cls = "", src = img) => `<div class="rq-fx-paper ${cls}" style="background-image:url('${src}')"></div>`;
   // Na etapa, a folha vira e a página nova já traz o nome da etapa que começa.

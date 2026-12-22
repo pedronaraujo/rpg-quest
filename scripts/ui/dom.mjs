@@ -214,3 +214,14 @@ export const dragData = (ev) => {
   try { return foundry.applications.ux.TextEditor.implementation.getDragEventData(ev) ?? {}; } catch { return {}; }
 };
 export const userSetting = (k) => game.settings.get(MOD, k);
+
+/** Mantém uma janela inteira dentro da tela quando o navegador muda de tamanho. */
+export function keepOnScreen(app) {
+  const fit = foundry.utils.debounce(() => {
+    if (!app.rendered) return;
+    const p = app.position, width = Math.min(p.width, innerWidth - 8), height = Math.min(p.height, innerHeight - 8);
+    app.setPosition({ width, height, left: Math.max(0, Math.min(p.left, innerWidth - width)), top: Math.max(0, Math.min(p.top, innerHeight - height)) });
+  }, 150);
+  addEventListener("resize", fit);
+  return () => removeEventListener("resize", fit);
+}

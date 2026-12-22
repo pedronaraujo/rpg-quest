@@ -1,5 +1,5 @@
 import { MOD, FLAG, emblemSrc } from "./core/const.mjs";
-import { t, read, isQuest, allQuests, canSee, createQuest, migrateAll, restore, dropNotes, listNotes } from "./core/store.mjs";
+import { t, read, normalize, isQuest, allQuests, canSee, createQuest, migrateAll, restore, dropNotes, listNotes } from "./core/store.mjs";
 import { patchNotes, bindPinHooks, refreshPins, flyPin, focusPin, placePins } from "./core/pins.mjs";
 import { QuestDoc } from "./ui/doc.mjs";
 import { QuestEditor } from "./ui/editor.mjs";
@@ -45,6 +45,20 @@ const questSheet = (entry) => ({
   maximize: async () => {}, setPosition: () => {}, get element() { return QuestDoc.open.get(entry.id)?.element ?? null; }
 });
 
+const played = new Set();
+/** Toca a animação uma única vez, só para quem vê a quest. */
+function animate(j, q) {
+  if (!q?.play?.id || played.has(q.play.id) || !canSee(q.vis)) return;
+  played.add(q.play.id);
+  const run = () => {
+    playFx(q, q.play.kind).catch(e => console.error(`${MOD} | animação`, e));
+    if (q.play.kind === "etapa" && q.play.to) flyPin(j, q.play.from, q.play.to);
+  };
+  if (!document.hidden) return run();
+  // Aba em segundo plano: espera a pessoa voltar, em vez de tocar para ninguém.
+  document.addEventListener("visibilitychange", function back() { if (!document.hidden) { document.removeEventListener("visibilitychange", back); run(); } });
+}
+
 const known = new Map();          // o que este usuário já conhecia de cada quest
 function snapshot(entry) {
   const q = read(entry), see = canSee(q.vis);
@@ -54,14 +68,17 @@ function snapshot(entry) {
 Hooks.once("ready", ready);
 export async function ready() {
   if (game.user === game.users.activeGM) await migrateAll().catch(e => console.error(`${MOD} | migração`, e));
-  allQuests().forEach(j => known.set(j.id, snapshot(j)));
+  allQuests().forEach(j => { known.set(j.id, snapshot(j)); const p = read(j).play; if (p?.id) played.add(p.id); });
   // Sem esta opção do Foundry os pins só aparecem na camada de notas; ligamos uma vez.
   if (!game.settings.get(MOD, "pinsOn")) {
     await game.settings.set(MOD, "pinsOn", true);
     if (!game.settings.get("core", "notesDisplayToggle")) await game.settings.set("core", "notesDisplayToggle", true);
   }
   game.socket.on(`module.${MOD}`, (m) => {
-    if (m?.type === "open" && game.users.get(m.from)?.isGM) QuestDoc.show(game.journal.get(m.entryId));
+    if (!game.users.get(m?.from)?.isGM) return;
+    const j = game.journal.get(m.entryId); if (!j) return;
+    if (m.type === "open") QuestDoc.show(j);
+    if (m.type === "fx") setTimeout(() => animate(j, normalize(m.quest)), 600);     // dá tempo de a gravação chegar primeiro
   });
   renderTracker(); refreshPins();
 }
@@ -89,11 +106,10 @@ Hooks.on("updateJournalEntry", (j, changes, options) => {
   const mine = changes.flags?.[MOD] || changes.ownership || changes.name;
   if (!mine) return;
   const q = read(j);
+  if (changes.flags?.[MOD]?.[FLAG]?.play?.id) animate(j, q);       // antes de tudo: nada adiante pode impedi-la
   if (!canSee(q.vis)) QuestDoc.open.get(j.id)?.close();
   if (!options?.rq?.silent) news(j); else known.set(j.id, snapshot(j));
   redraw(j.id);
-  const rq = options?.rq ?? {};
-  if (rq.fx && canSee(q.vis)) { playFx(q, rq.fx); if (rq.fx === "etapa" && rq.to) flyPin(j, rq.from, rq.to); }
   if (game.user.isGM && changes.name && changes.name !== q.title && game.user === game.users.activeGM && !changes.flags?.[MOD]?.[FLAG])
     restore(j, { ...q, title: changes.name });      // renomeou pela barra lateral
 });
