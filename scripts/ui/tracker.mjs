@@ -29,12 +29,16 @@ export function renderTracker() {
         <button type="button" class="rq-track-open" data-act="open" data-tooltip="${esc(t("Painel.abrir"))}" aria-label="${esc(t("Painel.abrir"))}">${icon("book")}</button></li>`; }).join("")}</ul>` : ""}`;
   place();
 }
+/** Lugar inicial: logo abaixo da navegação de cenas, onde nenhum sistema costuma pôr nada. */
+function home() {
+  const nav = [...document.querySelectorAll("#scene-navigation :is(li, button), #monks-scene-navigation li")].map(e => e.getBoundingClientRect()).filter(r => r.height > 0 && r.height < 80 && r.left < innerWidth / 2);
+  const tools = document.getElementById("scene-controls")?.getBoundingClientRect();
+  return { x: Math.max(70, (tools?.right ?? 88) + 16), y: Math.min(innerHeight / 2, Math.max(16, ...nav.map(r => r.bottom)) + 14) };
+}
 function place() {
   if (!el) return;
-  // 78 px de folga: a coluna de efeitos ativos do Foundry fica encostada na barra lateral.
-  const p = get("trackerPos"), side = document.getElementById("sidebar")?.getBoundingClientRect();
-  const right = side?.left > innerWidth / 2 ? side.left : innerWidth, w = el.offsetWidth || 300;
-  const x = p?.x ?? right - w - 78, y = p?.y ?? 12;
+  const p = get("trackerPos"), w = el.offsetWidth || 300, { x, y } = p?.x === undefined ? home() : p;
+  el.classList.toggle("is-left", x + w / 2 < innerWidth / 2);
   el.style.left = `${Math.max(4, Math.min(innerWidth - w - 4, x))}px`;
   el.style.top = `${Math.max(4, Math.min(innerHeight - 40, y))}px`;
 }
@@ -61,5 +65,5 @@ function bind() {
   el.addEventListener("pointerover", (ev) => { const id = ev.target.closest("li")?.dataset.id ?? null; if (id !== lit) { lit = id; highlight(id); } });
   el.addEventListener("pointerleave", () => { if (lit) { lit = null; highlight(null); } });
   addEventListener("resize", place);
-  Hooks.on("collapseSidebar", () => setTimeout(place, 350));
+  for (const h of ["renderSceneNavigation", "collapseSceneNavigation", "renderSceneControls"]) Hooks.on(h, () => setTimeout(place, 300));
 }

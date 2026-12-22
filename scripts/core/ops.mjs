@@ -7,7 +7,7 @@ import { STATUS } from "./const.mjs";
 
 /** Aviso com "Desfazer". pins: pins apagados que devem voltar junto. */
 export function offerUndo(entry, before, title, pins = []) {
-  toast({ title, img: emblemSrc(before.emblem), ms: 9000, action: { label: t("Desfazer"), run: async () => {
+  toast({ title, img: emblemSrc(before.emblem), ms: 15000, action: { label: t("Desfazer"), run: async () => {
     await restore(entry, before);
     for (const p of pins) await p.scene.createEmbeddedDocuments("Note", [p.data], { keepId: false });
     await restore(entry, before);

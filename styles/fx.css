@@ -30,3 +30,6 @@
 .fx-virar .is-turning.is-leaf { transform-origin: var(--spine) 50%; clip-path: inset(5% 6% 13% var(--spine)); animation: rq-turning 1.05s .5s cubic-bezier(.45, 0, .3, 1) forwards; } @keyframes rq-turning { 50% { opacity: 1; } 51%, 100% { opacity: 0; } to { transform: rotateY(-180deg); } }
 .rq-fx .rq-fx-chapter { position: absolute; display: grid; place-content: center; text-align: center; text-wrap: balance; font: 700 clamp(20px, 3.6vh, 40px)/1.15 var(--ft), serif; color: #2c1e10; } .fx-deslize .rq-fx-paper { animation: rq-swipe 1.3s .4s cubic-bezier(.4, 0, .2, 1); } @keyframes rq-swipe { 45% { transform: translateX(-60%); opacity: 0; } 46% { transform: translateX(60%); opacity: 0; } }
 .rq-fx.is-calm * { animation: none !important; } .rq-fx.is-calm :is(.is-turning, .rq-embers, .rq-smoke, .rq-rays, .rq-ring) { display: none; } .rq-fx.is-calm .is-broken { opacity: 1; }
+
+/* O documento aberto sai de cena enquanto a animação toca, para não haver dois livros. */
+body:has(.rq-fx) .rq-doc-app { opacity: 0; transition: opacity .3s; }

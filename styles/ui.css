@@ -91,6 +91,8 @@
 .rq-lead { color: var(--mist); max-width: 62ch; } .rq-lead strong { color: var(--foam); }
 .rq-field { display: grid; gap: 6px; } .rq-field > span { font-weight: 700; } .rq-field small { color: var(--mist); font-size: 14px; line-height: 1.3; }
 .rq .rq-field.is-big input { font: 800 21px/1.2 var(--ui); min-height: 46px; }
+.rq :is(input, textarea):focus-visible { outline: none; }
+.rq .rq-field textarea { min-height: 110px; }
 .rq-with-eye { position: relative; } .rq-with-eye > .rq-ib { position: absolute; right: 0; top: -8px; }
 .rq-status-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .rq .rq-status-pick button { display: grid; justify-items: center; gap: 6px; padding: 10px 6px; border-radius: 10px; font-weight: 700; text-align: center; color: var(--mist); }
@@ -103,7 +105,7 @@
 .rq-switch[aria-checked="true"] i { background: var(--gold); } .rq-switch[aria-checked="true"] i::after { left: 23px; background: var(--gold-ink); }
 .rq-stepper { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; } .rq-stepper span { min-width: 66px; text-align: center; }
 .rq-ed-end { display: flex; gap: 8px; margin-top: 34px !important; }
-.rq .rq-ed-end .is-danger { background: none; color: var(--blood); }
+.rq .rq-ed-end button.rq-btn.is-danger { background: none; color: var(--blood); } .rq .rq-ed-end button.rq-btn.is-danger:hover { background: var(--blood-2); color: #fff; }
 .rq-call { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--sea-3); } .rq-call p { flex: 1; font-weight: 700; } .rq-call > .rq-i { color: var(--gold); font-size: 20px; }
 
 .rq-box { width: 26px; height: 26px; flex: none; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--mist); display: grid !important; place-items: center; }
@@ -139,6 +141,7 @@
 /* ---------- Rastreador ---------- */
 #rpg-quest-tracker { position: fixed; z-index: 65; width: 300px; color: var(--foam); font: 400 16px/1.25 var(--ui); user-select: none; pointer-events: none; }
 #rpg-quest-tracker > * { pointer-events: auto; }
+#rpg-quest-tracker.is-left .rq-track-bar { margin-left: 0; }
 .rq-track-bar { display: flex; width: max-content; margin-left: auto; border-radius: 99px; background: var(--sea); box-shadow: 0 3px 12px rgb(0 0 0 / .45), inset 0 0 0 1px var(--line); touch-action: none; }
 .rq .rq-track-main { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 10px; font-weight: 800; font-size: 17px; border-radius: 99px; } .rq-track-main > .rq-i { color: var(--gold); } .rq .rq-track-main:hover { background: var(--sea-3); }
 .rq-track-main b { min-width: 21px; height: 21px; padding: 0 6px; border-radius: 99px; background: var(--gold); color: var(--gold-ink); font: 800 14px/21px var(--ui); text-align: center; }

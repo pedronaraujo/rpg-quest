@@ -170,7 +170,9 @@ export function toast({ title, text = "", img = "", ico = "", action = null, onC
   el.addEventListener("click", (ev) => { if (ev.target.closest("[data-go]")) action.run(); else onClick?.(); gone(); });
   box.append(el);
   while (box.children.length > 4) box.firstChild.remove();
-  setTimeout(gone, ms);
+  let timer = setTimeout(gone, ms);             // com o cursor em cima, o aviso espera
+  el.addEventListener("pointerenter", () => clearTimeout(timer));
+  el.addEventListener("pointerleave", () => { timer = setTimeout(gone, 2500); });
   return el;
 }
 /** Confirmação no topo de tudo. Devolve o id do botão, ou null se fechar. */
