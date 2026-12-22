@@ -31,7 +31,7 @@ export function renderTracker() {
 }
 /** Lugar inicial: logo abaixo da navegação de cenas, onde nenhum sistema costuma pôr nada. */
 function home() {
-  const nav = [...document.querySelectorAll("#scene-navigation :is(li, button), #monks-scene-navigation li")].map(e => e.getBoundingClientRect()).filter(r => r.height > 0 && r.height < 80 && r.left < innerWidth / 2);
+  const nav = [...document.querySelectorAll("#scene-navigation :is(li, button), #monks-scene-navigation li")].filter(e => e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true).map(e => e.getBoundingClientRect()).filter(r => r.height > 0 && r.height < 80 && r.left < innerWidth / 2);
   const tools = document.getElementById("scene-controls")?.getBoundingClientRect();
   return { x: Math.max(70, (tools?.right ?? 88) + 16), y: Math.min(innerHeight / 2, Math.max(16, ...nav.map(r => r.bottom)) + 14) };
 }

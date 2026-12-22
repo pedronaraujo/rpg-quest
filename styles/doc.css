@@ -51,6 +51,7 @@
 
 /* Marcas que só o mestre vê */
 .rq-doc .rq-eye { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; color: #f3ead2; background: #15333a; font-size: 14px; text-shadow: none; opacity: .5; } .rq-doc .rq-eye:hover { opacity: 1; } .rq-doc .rq-eye .rq-i { width: 17px; height: 17px; color: inherit; } .rq-doc .rq-eye.is-oculto { background: #8b2a1c; opacity: .95; } .rq-doc .rq-eye.is-alguns { background: #8a6410; opacity: .95; }
+.rq-doc .rq-prose:has(> .rq-eye) { display: flow-root; min-height: 28px; }
 .rq-prose > .rq-eye { float: right; margin: 0 0 2px 6px; } .is-secret > :not(.rq-eye), .is-secret.rq-prose { color: color-mix(in srgb, currentColor 58%, transparent); } .is-secret img { opacity: .5; }
 
 /* Virar */
