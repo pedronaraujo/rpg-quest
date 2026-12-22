@@ -10,7 +10,8 @@ import { toast, icon, esc } from "./ui/dom.mjs";
 
 const redraw = (id) => { QuestDoc.refresh(id); QuestEditor.refresh(id); QuestPanel.refresh(); renderTracker(); refreshPins(id); };
 
-Hooks.once("init", () => {
+Hooks.once("init", init);
+export function init() {
   const reg = (key, data) => game.settings.register(MOD, key, data);
   const shown = (key, scope, type, def, extra = {}) => reg(key, { name: `RQ.Config.${key}.nome`, hint: `RQ.Config.${key}.dica`, scope, config: true, type, default: def, ...extra });
   shown("tracker", "client", Boolean, true, { onChange: () => renderTracker() });
@@ -35,7 +36,7 @@ Hooks.once("init", () => {
   patchNotes();
   bindPinHooks((entry) => QuestDoc.show(entry));
   game.modules.get(MOD).api = { panel: () => QuestPanel.toggle(), newQuest, open: (e) => QuestDoc.show(e), edit: (e, tab) => QuestEditor.show(e, tab), focus: focusPin, place: placePins, createQuest };
-});
+}
 /** O mínimo que o Foundry espera de uma ficha. */
 const questSheet = (entry) => ({
   get rendered() { return !!QuestDoc.open.get(entry.id)?.rendered; },
@@ -50,7 +51,8 @@ function snapshot(entry) {
   return { see, dicas: see ? q.hints.filter(h => canSee(h.vis)).length : 0, npcs: see ? q.npcs.filter(n => canSee(n.vis)).length : 0, paginas: see ? q.pages.filter(p => canSee(p.vis)).length : 0 };
 }
 
-Hooks.once("ready", async () => {
+Hooks.once("ready", ready);
+export async function ready() {
   if (game.user === game.users.activeGM) await migrateAll().catch(e => console.error(`${MOD} | migração`, e));
   allQuests().forEach(j => known.set(j.id, snapshot(j)));
   // Sem esta opção do Foundry os pins só aparecem na camada de notas; ligamos uma vez.
@@ -62,7 +64,7 @@ Hooks.once("ready", async () => {
     if (m?.type === "open" && game.users.get(m.from)?.isGM) QuestDoc.show(game.journal.get(m.entryId));
   });
   renderTracker(); refreshPins();
-});
+}
 
 // ---------- Botões nos controles da cena e no diário ----------
 Hooks.on("getSceneControlButtons", (controls) => {

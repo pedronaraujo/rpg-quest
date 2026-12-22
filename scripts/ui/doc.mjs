@@ -61,6 +61,11 @@ export class QuestDoc extends foundry.applications.api.ApplicationV2 {
 
   // ---------- Montagem ----------
   _replaceHTML(d, content) {
+    // Na primeira vez o Foundry chama isto antes de pôr a janela na tela, e
+    // sem estar na tela não há como medir o texto: _onFirstRender termina.
+    if (content.isConnected) this.build(d, content); else this.late = [d, content];
+  }
+  build(d, content) {
     if (!d) { content.innerHTML = ""; return; }
     this.data = d;
     const sup = this.sup = SUPPORTS[d.q.look.support];
@@ -429,6 +434,7 @@ export class QuestDoc extends foundry.applications.api.ApplicationV2 {
   async _renderFrame(o) { const f = await super._renderFrame(o); f.querySelector(".window-header")?.setAttribute("hidden", ""); return f; }
   async _onFirstRender(c, o) {
     await super._onFirstRender?.(c, o);
+    if (this.late) { this.build(...this.late); this.late = null; }
     const side = document.getElementById("sidebar")?.getBoundingClientRect(), right = side?.left > innerWidth / 2 ? side.left : innerWidth;
     const n = (QuestDoc.open.size - 1) * 26;
     this.setPosition({ left: Math.max(0, (right - this.w) / 2 - GUTTER + n), top: Math.max(-BAR + 8, (innerHeight - this.h) / 2 - BAR + n) });

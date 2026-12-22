@@ -31,9 +31,10 @@ export function renderTracker() {
 }
 function place() {
   if (!el) return;
+  // 78 px de folga: a coluna de efeitos ativos do Foundry fica encostada na barra lateral.
   const p = get("trackerPos"), side = document.getElementById("sidebar")?.getBoundingClientRect();
   const right = side?.left > innerWidth / 2 ? side.left : innerWidth, w = el.offsetWidth || 300;
-  const x = p?.x ?? right - w - 14, y = p?.y ?? 12;
+  const x = p?.x ?? right - w - 78, y = p?.y ?? 12;
   el.style.left = `${Math.max(4, Math.min(innerWidth - w - 4, x))}px`;
   el.style.top = `${Math.max(4, Math.min(innerHeight - 40, y))}px`;
 }

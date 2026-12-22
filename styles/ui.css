@@ -173,7 +173,7 @@ body.rq-placing #board { cursor: crosshair; } body.rq-placing :is(.rq-window, .r
 
 /* ---------- Botões dentro do Foundry ---------- */
 /* O Foundry põe estas classes no próprio botão; o desenho fica no ::before. */
-.rq-tool::before { content: "" !important; display: block; width: 1.3em; height: 1.3em; margin: auto; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.rq-tool::before { content: "" !important; display: block; width: 19px; height: 19px; margin: auto; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
 .rq-tool-panel { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22S4.5 15 4.5 9.5a7.5 7.5 0 0 1 15 0C19.5 15 12 22 12 22z' stroke-width='2'/%3E%3Cpath d='M12 5.8v4.2' stroke-width='2.8'/%3E%3Cpath d='M12 13.7h0' stroke-width='3'/%3E%3C/svg%3E"); }
 .rq-tool-new { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20.5S4.5 14.8 4.5 10a6.5 6.5 0 0 1 12.6-2.2' stroke-width='2'/%3E%3Cpath d='M18 12v7M14.5 15.5h7' stroke-width='2.4'/%3E%3C/svg%3E"); }
 .rq-side { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
