@@ -2,7 +2,7 @@
   "id": "rpg-quest",
   "title": "RPG Quest — Quests no Mapa",
   "description": "Organiza as quests no mapa da campanha: pins que mudam com o status, documentos ilustrados, revelação por jogador, etapas, relógio, anotações e animações.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "authors": [
     {
       "name": "Pedro Tostes"
