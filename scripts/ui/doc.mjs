@@ -390,8 +390,8 @@ export class QuestDoc extends foundry.applications.api.ApplicationV2 {
       case "next": return this.turn(1);
       case "section": return this.goSection(id);
       case "shut": return this.close();
-      case "map": return focusPin(e);
-      case "objective": return focusPin(e, id);
+      case "map": return this.peek(null);
+      case "objective": return this.peek(id);
       case "npc": return openActor(b.dataset.uuid);
       case "zoomImg": return showImage(b.getAttribute("src"), this.title);
       case "noteLock": this.draft.private = !this.draft.private; b.setAttribute("aria-pressed", this.draft.private);
@@ -418,6 +418,12 @@ export class QuestDoc extends foundry.applications.api.ApplicationV2 {
       case "clock": return ops.clickClock(e, Number(b.dataset.v));
       case "reveal": return revealPopover(b, ops.visAt(read(e), b.dataset.path).get(), (v) => ops.setVis(e, b.dataset.path, v));
     }
+  }
+  /** Mostra o pin no mapa; o documento fica quase transparente por um instante para não tapá-lo. */
+  async peek(oid) {
+    if (!await focusPin(this.entry, oid)) return;
+    const el = this.element; el?.classList.add("is-peek");
+    clearTimeout(this.peekTimer); this.peekTimer = setTimeout(() => el?.classList.remove("is-peek"), 2600);
   }
   async saveDraft() {
     const d = this.draft, text = d.text.trim();
